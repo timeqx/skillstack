@@ -2,11 +2,25 @@
 
 SkillStack runs the same tasks against a model with no skills, each skill alone, and pairs of skills. It grades the answers locally and shows which combinations gain or lose accuracy. Each model gets its own comparison.
 
-![Measured compatibility matrix for four Python review skills on Qwen2.5-Coder](docs/review-matrix.png)
+![Measured compatibility matrix for four Python review skills on Qwen2.5-Coder](https://raw.githubusercontent.com/timeqx/skillstack/v0.2.1/docs/review-matrix.png)
 
-In 264 local observations, data-flow and privacy review together recovered to baseline after both lost accuracy individually. The cells show the interaction effect in percentage points. [Read the study and explore the report](studies/review/README.md).
+In 264 local observations, data-flow and privacy review together recovered to baseline after both lost accuracy individually. The cells show the interaction effect in percentage points. On 18 fresh tasks, the interaction was +8.3 points on a 1.5B model and −13.9 on a 4B model. Both intervals included zero. [Original study and report](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/review/README.md) · [Two-model holdout](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/holdout/README.md)
 
 ## Try it
+
+Install from PyPI with Python 3.12 or newer.
+
+```sh
+python -m pip install skillstacklab==0.2.1
+skillstack demo
+```
+
+To install the wheel from the GitHub release, run
+
+```sh
+python -m pip install https://github.com/timeqx/skillstack/releases/download/v0.2.1/skillstacklab-0.2.1-py3-none-any.whl
+skillstack demo
+```
 
 From this checkout, with Python 3.12 or newer:
 
@@ -42,7 +56,7 @@ skillstacklab diff RUN_ID_BEFORE RUN_ID_AFTER --max-drop-pp 5
 
 **Cloud runs send task prompts, base system instructions and selected skill bodies to the provider. Spending limits use configured prices. Your provider determines the bill.** Local and offline experiments keep these inputs on your machine.
 
-Edit the `models` list in `skillstack.yaml`. The supported providers are `mock`, `openai` (Chat Completions), `anthropic` (Messages) and `local` (a loopback OpenAI-compatible server). Cloud entries require a model identifier available to your account and positive numeric input and output prices in USD per million tokens. Use prices covering the highest applicable rate for your request class. The CLI reads `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` from the environment. Local requests use the configured loopback port and carry no credentials.
+Edit the `models` list in `skillstack.yaml`. Providers include `mock`, `local`, `openai` (Chat Completions), `anthropic` (Messages), `gemini` (Google generateContent) and `opencode-go` (Chat Completions or Gemini's generateContent format). For OpenCode Go select a model that supports one of those formats. Cloud entries require a model ID available to your account and positive input and output prices in USD per million tokens. Use prices covering the highest applicable rate for your request class. Credentials come from `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` or `OPENCODE_GO_API_KEY` respectively. Local requests use the configured loopback port.
 
 ```yaml
 models:
@@ -68,7 +82,9 @@ Run the same command with `--resume RUN_ID` to continue. The runner checks the s
 
 ## Tasks and grading
 
-Set `temperature` within a model entry for compatible local or cloud models. Anthropic accepts 0 through 1 and OpenAI accepts 0 through 2 on supported models. Local defaults to greedy decoding. OpenAI reasoning models can accept `reasoning_effort: low`, `medium`, or `high`. Model compatibility is provider-specific. `timeout_seconds` and `system_prompt` apply to the experiment. For local Codex and Claude Code benchmarks, follow the [native runtime setup](native/README.md).
+For a worked example with typical inputs, boundary cases, controls and deterministic assertions, see [Build a suite for your own skill](https://github.com/timeqx/skillstack/blob/v0.2.1/docs/authoring-suites.md). Native agent benchmarking is experimental and requires local GGUF weights and a Linux container runtime.
+
+Set `temperature` within a model entry for compatible local or cloud models. Anthropic accepts 0 through 1 and OpenAI accepts 0 through 2 on supported models. Local defaults to greedy decoding. OpenAI reasoning models can accept `reasoning_effort: low`, `medium`, or `high`. Model compatibility is provider-specific. `timeout_seconds` and `system_prompt` apply to the experiment. For local Codex and Claude Code benchmarks, follow the [native runtime setup](https://github.com/timeqx/skillstack/blob/v0.2.1/native/README.md).
 
 The five bundled YAML suites contain 60 original tasks. Code review uses a closed catalog of 20 defect labels. Extraction uses typed JSON fields. Instruction following and unrelated control tasks use exact text. The interference suite mixes plain text, casing and JSON contracts. Prompts, expected values and sample skills are editable after initialization.
 
@@ -89,6 +105,8 @@ Supported checks are `equals` (trims surrounding response whitespace), case-sens
 
 ## Reading results
 
+Use `skillstack diff BEFORE AFTER --strict-comparability --max-drop-pp 5` to gate CI. Strict mode also works on its own. It rejects changed recorded settings, mode, CLI version, configuration plan, native agent, image or weights. Skill revisions remain eligible for comparison. The benchmark suite hash must match in every mode. A provider can change a model alias upstream, so pin model versions when available.
+
 JSON assertions can set `allow_markdown_fence: true` to accept one complete JSON code block. The default requires bare JSON. New journals record each failed assertion’s index, type, path and expected value even when response retention is off.
 
 Use `matrix --both-orders` to measure each pair in both directions. The report shows a directional matrix and the paired change when the order is reversed. `ablate` evaluates a full stack and each leave-one-out subset, preserving the supplied order. Its reported delta is the change after removal. `--installed codex` or `--installed claude-code` selects discovered skills; inspect them first with `discover`.
@@ -108,4 +126,4 @@ uv run ruff check .
 uv build
 ```
 
-The CI workflow runs on Windows, macOS and Linux. The included local-model study records a reproducible use of the matrix command. See [the study](studies/formatting/README.md).
+CI tests the wheel outside the checkout on Windows, macOS and Linux and exercises the native container controls on Linux. Published experiments include the [formatting benchmark](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/formatting/README.md), [cross-language review holdout](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/holdout/README.md), [native agent study](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/native-discovery/README.md) and [Gemini and OpenCode Go live checks](https://github.com/timeqx/skillstack/blob/v0.2.1/studies/cloud/README.md).

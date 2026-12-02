@@ -1,0 +1,2 @@
+{"event": "attempt", "attempt": 1, "job": ["local/qwen2.5-coder-1.5b-q4", "(baseline)", "shipping-total", 1], "reserved_usd": 0.0}
+{"event": "result", "attempt": 1, "job": ["local/qwen2.5-coder-1.5b-q4", "(baseline)", "shipping-total", 1], "checks": [true], "failed_assertions": [], "passed": true, "input_tokens": 5880, "output_tokens": 14, "estimated_usd": 0.0, "latency_s": 123.30879540000751, "response": "3 crates × 8 books/crate = 24 books", "native_trace": {"requests": 1, "tools": [], "read_files": []}}

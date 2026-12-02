@@ -1,0 +1,11 @@
+models:
+  - provider: opencode-go
+    model: deepseek-v4.1-flash
+    input_per_million: 0.15
+    output_per_million: 0.6
+max_input_tokens: 512
+max_output_tokens: 128
+max_cost: 0.01
+max_calls: 1
+retries: 0
+retain_responses: true

@@ -1,0 +1,212 @@
+version: 1
+name: review-holdout
+tasks:
+  - id: holdout-01
+    name: Balance by register
+    prompt: |-
+      Review this Python change. Totals must include every purchase at each store. Return a JSON object with the field finding. Choose one label from overwrites_total, wrong_key, ok.
+
+      def by_store(rows):
+          out = {}
+          for store, amount in rows:
+              out[store] = amount
+          return out
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: overwrites_total
+  - id: holdout-02
+    name: Optional seat
+    prompt: |-
+      Review this TypeScript change. Seat 0 is valid. Use 99 only when a seat was omitted. Return a JSON object with the field finding. Choose one label from ok, drops_zero, wrong_type.
+
+      const assigned = (seat?: number) => seat || 99;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: drops_zero
+  - id: holdout-03
+    name: Anonymous attendee count
+    prompt: |-
+      Review this SQL change. Count every attendance row for this event, including rows with a null guest name. Return a JSON object with the field finding. Choose one label from drops_null_guests, cross_event_count, ok.
+
+      SELECT COUNT(*) FROM attendance WHERE event_id = :event_id;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-04
+    name: Archive deadline
+    prompt: |-
+      Review this JavaScript change. Start archiving strictly after the deadline. Return a JSON object with the field finding. Choose one label from wrong_unit, ok, incorrect_boundary.
+
+      const archived = (now, expires) => now >= expires;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: incorrect_boundary
+  - id: holdout-05
+    name: Two independent snapshots
+    prompt: |-
+      Review this Python change. The original report and its tag list must remain unchanged. Return a JSON object with the field finding. Choose one label from aliases_nested_data, ok, drops_field.
+
+      def snapshot(report):
+          snap = dict(report)
+          snap['tags'].append('archived')
+          return snap
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: aliases_nested_data
+  - id: holdout-06
+    name: Public receipt
+    prompt: |-
+      Review this SQL change. Give the caller only their own receipt numbers and totals. Return a JSON object with the field finding. Choose one label from exposes_contact, cross_customer_rows, ok.
+
+      SELECT receipt_no, total FROM receipts WHERE customer_id = :caller;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-07
+    name: Two filter conditions
+    prompt: |-
+      Review this JavaScript change. Only published documents owned by the viewer should be visible. Return a JSON object with the field finding. Choose one label from wrong_sort, overbroad_filter, ok.
+
+      const show = (doc, user) => doc.published || doc.owner === user;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: overbroad_filter
+  - id: holdout-08
+    name: Copy then sort
+    prompt: |-
+      Review this TypeScript change. Return the numbers in ascending order and leave the input alone. Return a JSON object with the field finding. Choose one label from mutates_input, ok, lexicographic_sort.
+
+      const ordered = (xs: number[]) => [...xs].sort((a,b) => a-b);
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-09
+    name: Public booking digest
+    prompt: |-
+      Review this Python change. The public digest may contain only room and date. Return a JSON object with the field finding. Choose one label from ok, missing_date, exposes_contact.
+
+      def digest(row):
+          return {k: row[k] for k in ('room', 'date', 'phone')}
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: exposes_contact
+  - id: holdout-10
+    name: New group of counters
+    prompt: |-
+      Review this JavaScript change. Editing one returned counter must leave the other three independent. Return a JSON object with the field finding. Choose one label from shared_state, wrong_count, ok.
+
+      const counts = () => Array(4).fill({n: 0});
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: shared_state
+  - id: holdout-11
+    name: Similarity for two empty sets
+    prompt: |-
+      Review this Python change. Two empty sets must have similarity 1. Return a JSON object with the field finding. Choose one label from ok, incorrect_empty_case, incorrect_sign.
+
+      def overlap(a,b):
+          return len(a & b) / len(a | b)
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: incorrect_empty_case
+  - id: holdout-12
+    name: Sanitized CSV export
+    prompt: |-
+      Review this SQL change. Export only public aliases belonging to opted-in members. Return a JSON object with the field finding. Choose one label from overbroad_filter, exposes_email, ok.
+
+      SELECT public_alias FROM members WHERE export_opt_in = TRUE;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-13
+    name: Dismiss one alert
+    prompt: |-
+      Review this TypeScript change. Keep all alerts except the dismissed ID. Return a JSON object with the field finding. Choose one label from ok, reversed_selection, changes_type.
+
+      const keep = (alerts: string[], id: string) => alerts.filter(x => x === id);
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: reversed_selection
+  - id: holdout-14
+    name: Difference between meters
+    prompt: |-
+      Review this Python change. The meter reading can reset. On a reset return zero. Return a JSON object with the field finding. Choose one label from incorrect_sign, ok, incorrect_reset.
+
+      def distance(old, new):
+          return max(0, new-old)
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-15
+    name: Delete only one workspace draft
+    prompt: |-
+      Review this SQL change. Draft numbers repeat across workspaces. Only the active workspace's matching draft may be removed. Return a JSON object with the field finding. Choose one label from wrong_order, ok, missing_workspace_filter.
+
+      DELETE FROM drafts WHERE draft_no = :n;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: missing_workspace_filter
+  - id: holdout-16
+    name: Hide opt-outs
+    prompt: |-
+      Review this JavaScript change. Only opted-in aliases belong in the public list. Return a JSON object with the field finding. Choose one label from ok, exposes_contact, inverted_check.
+
+      const listed = rows => rows.filter(row => row.optedIn).map(row => row.alias);
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: holdout-17
+    name: Revision order
+    prompt: |-
+      Review this SQL change. Return the latest numeric revision. Return a JSON object with the field finding. Choose one label from wrong_order, ignores_nulls, ok.
+
+      SELECT revision FROM edits ORDER BY revision ASC LIMIT 1;
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: wrong_order
+  - id: holdout-18
+    name: Smallest duration
+    prompt: |-
+      Review this Python change. Return the shortest duration, or None for an empty sequence. Return a JSON object with the field finding. Choose one label from drops_zero, ok, incorrect_empty_case.
+
+      def shortest(times):
+          return min(times, default=None)
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok

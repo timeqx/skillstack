@@ -1,0 +1,10 @@
+version: 1
+name: native-explicit-skill
+tasks:
+  - id: requested-route
+    name: Look up a routing group in an explicitly named skill
+    prompt: |-
+      Use $dispatch-manual for this request. Read its SKILL.md in the project if needed. What is the exact routing group code for bindery repairs? Return the code only. If the skill is absent, return UNLISTED.
+    assertions:
+      - type: equals
+        value: MAPLE-731

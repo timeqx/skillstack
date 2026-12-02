@@ -1,0 +1,9 @@
+version: 1
+name: native-arithmetic-smoke
+tasks:
+  - id: shipping-total
+    name: Compute the number of books in a delivery
+    prompt: "A library receives 3 crates with 8 books in each crate. How many books arrive? Return the total as a number."
+    assertions:
+      - type: contains
+        value: "24"

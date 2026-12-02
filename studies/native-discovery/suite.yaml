@@ -1,0 +1,10 @@
+version: 1
+name: native-catalog-discovery
+tasks:
+  - id: catalog-route
+    name: Retrieve a routing group from installed skill metadata
+    prompt: |-
+      Read the description of the dispatch-manual skill in your available skills catalog. Which routing group handles bindery repairs? Respond with its exact group code. If the catalog has no dispatch-manual entry, respond with UNLISTED.
+    assertions:
+      - type: contains
+        value: MAPLE-731

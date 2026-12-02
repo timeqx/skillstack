@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Added `diff --strict-comparability` for CI gates that require matching experiment settings and native runtime identities.
+- Added Gemini and OpenCode Go providers with published live request and usage records.
+- Verified experimental native agent runs and added Linux container tests for isolation, inference limits and timeout cleanup.
+- Added a cross-language holdout study, a task-authoring guide, direct wheel installation and PyPI trusted publishing.
+
 ## 0.2.0
 
 - Standalone compatibility heatmaps, measured configuration recommendations, token efficiency rankings and assertion diagnostics.

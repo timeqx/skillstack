@@ -36,19 +36,45 @@ jobs:
         env:
           SKILLSTACK_TEST_NATIVE: "1"
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     needs: [test, native-controls]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - name: Publish the verified version
+      - name: Select a release tag or merged release PR
+        id: select
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
-          test "$GITHUB_REF_NAME" = "v$version"
+          tag="v$version"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            test "$GITHUB_REF_NAME" = "$tag"
+          else
+            pulls=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls")
+            echo "$pulls" | jq -e --arg repo "$GITHUB_REPOSITORY" --arg branch "release/$version-validation" --arg sha "$GITHUB_SHA" \
+              'any(.[]; .merged_at != null and .merge_commit_sha == $sha and .base.ref == "main" and .head.repo.full_name == $repo and .head.ref == $branch)' >/dev/null || exit 0
+            # An existing tag has its own release workflow.
+            if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then exit 0; fi
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v6
+        if: steps.select.outputs.tag != ''
+      - name: Publish the verified version
+        if: steps.select.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.select.outputs.tag }}
+        run: |
           uv build
-          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --verify-tag --title "SkillStack $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then target=(--verify-tag); else target=(--target "$GITHUB_SHA"); fi
+          gh release create "$TAG" dist/*.whl dist/*.tar.gz "${target[@]}" --title "SkillStack $TAG" --notes-file CHANGELOG.md
+      - name: Queue trusted publishing of the release assets
+        if: github.ref == 'refs/heads/main' && steps.select.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.select.outputs.tag }}
+        run: gh workflow run pypi.yml --ref main -f "tag=$TAG"

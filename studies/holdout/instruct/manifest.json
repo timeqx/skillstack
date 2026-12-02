@@ -1,0 +1,39 @@
+{
+  "version": "0.2.1",
+  "mode": "instruction",
+  "suite": "review-holdout",
+  "suite_sha256": "f9c85ea165952c23681fadd6cf83a59c0e6b146f20f656c11c8db4a77d12a46d",
+  "skills": {
+    "data-flow": "1a01276660ca1e04ed627cdb1d0e7a50c99c210eb95b96caf9089e204753b073",
+    "privacy-review": "57aa3ce5ea1756b08d10d0aeea3f62fe111ad945d08b6c3a5edbef8320289b18"
+  },
+  "settings": {
+    "models": [
+      {
+        "provider": "local",
+        "model": "qwen3-4b-instruct-2507-q4",
+        "input_per_million": null,
+        "output_per_million": null,
+        "local_port": 18876,
+        "temperature": null,
+        "reasoning_effort": null
+      }
+    ],
+    "repeat": 2,
+    "seed": 42,
+    "max_input_tokens": 3072,
+    "max_output_tokens": 72,
+    "retain_responses": true,
+    "system_prompt": "Complete the user's task. Return your final answer.",
+    "timeout_seconds": 90
+  },
+  "configurations": [
+    "(baseline)",
+    "data-flow",
+    "data-flow + privacy-review",
+    "privacy-review"
+  ],
+  "planned_calls": 144,
+  "fingerprint": "332653a10f71eac8313a896081f8ace4567d066ac35491f198e758f834029e0d",
+  "created_utc": "2026-12-02T09:53:38.257262+00:00"
+}

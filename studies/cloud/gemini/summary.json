@@ -1,0 +1,74 @@
+{
+  "run": {
+    "version": "0.2.1",
+    "mode": "instruction",
+    "suite": "cloud-adapter-smoke",
+    "suite_sha256": "b5d0a8fbe2b2b701c41db1d99195be71b55fef5b42bbc6e9b14e314178daae2c",
+    "skills": {},
+    "settings": {
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "input_per_million": 4.0,
+          "output_per_million": 20.0,
+          "local_port": null,
+          "temperature": null,
+          "reasoning_effort": null
+        }
+      ],
+      "repeat": 1,
+      "seed": 42,
+      "max_input_tokens": 512,
+      "max_output_tokens": 128,
+      "retain_responses": true,
+      "system_prompt": "Complete the user's task. Return your final answer.",
+      "timeout_seconds": 90
+    },
+    "configurations": [
+      "(baseline)"
+    ],
+    "planned_calls": 1,
+    "fingerprint": "7b799c25971005056c61639c6bdc9dac60b0b7102d86709807e6ce43495f3871",
+    "created_utc": "2026-12-02T09:45:10.606693+00:00"
+  },
+  "accounting": {
+    "attempts": 1,
+    "unconfirmed_attempts": 0,
+    "unconfirmed_reserved_usd": 0
+  },
+  "models": {
+    "gemini/gemini-3.5-flash-lite": {
+      "configurations": {
+        "(baseline)": {
+          "passes": 1,
+          "observations": 1,
+          "rate": 1.0,
+          "rate_ci95": [
+            1.0,
+            1.0
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 20,
+          "output_tokens": 1,
+          "estimated_usd": 0.0001,
+          "passes_per_dollar": 10000.0,
+          "median_s": 0.5552041999981157,
+          "p95_s": 0.5552041999981157,
+          "assertion_rate": 1.0,
+          "regressions": [],
+          "task_rates": {
+            "short-reply": 1.0
+          },
+          "failures": []
+        }
+      },
+      "pairs": []
+    }
+  }
+}
