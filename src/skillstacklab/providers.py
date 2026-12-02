@@ -3,11 +3,18 @@ import json
 import os
 import re
 from dataclasses import dataclass
+from urllib.parse import quote
+from uuid import uuid4
 
 import httpx
 
 SYSTEM = "Complete the user's task. Return your final answer."
-KEYS = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
+KEYS = {
+    "openai": "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+    "opencode-go": "OPENCODE_GO_API_KEY",
+}
 
 
 @dataclass(frozen=True)
@@ -55,7 +62,23 @@ async def infer(client, model, chat, limit):
     key = os.environ.get(KEYS.get(model.provider, ""))
     if model.provider in KEYS and not key:
         raise ProviderError(f"Set {KEYS[model.provider]} for {model.label}")
-    if model.provider == "anthropic":
+    google_wire = model.provider == "gemini" or (
+        model.provider == "opencode-go" and model.model.startswith("gemini-")
+    )
+    if google_wire:
+        base = (
+            "https://generativelanguage.googleapis.com/v1beta"
+            if model.provider == "gemini"
+            else "https://opencode.ai/inference/go/google/v1beta"
+        )
+        url = f"{base}/models/{quote(model.model, safe='')}:generateContent"
+        headers = {"x-goog-api-key": key}
+        body = {
+            "systemInstruction": {"parts": [{"text": chat[0]["content"]}]},
+            "contents": [{"role": "user", "parts": [{"text": chat[1]["content"]}]}],
+            "generationConfig": {"maxOutputTokens": limit},
+        }
+    elif model.provider == "anthropic":
         url = "https://api.anthropic.com/v1/messages"
         headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
         body = {
@@ -66,21 +89,26 @@ async def infer(client, model, chat, limit):
         }
     else:
         local = model.provider == "local"
-        url = (
-            f"http://127.0.0.1:{model.local_port or 8080}/v1"
-            if local
-            else "https://api.openai.com/v1"
-        ) + "/chat/completions"
+        base = {
+            "local": f"http://127.0.0.1:{model.local_port or 8080}/v1",
+            "openai": "https://api.openai.com/v1",
+            "opencode-go": "https://opencode.ai/inference/go/openai/v1",
+        }[model.provider]
+        url = base + "/chat/completions"
         headers = {} if local else {"Authorization": f"Bearer {key}"}
         body = {"model": model.model, "messages": chat}
         if local:
             body.update(max_tokens=limit, temperature=0)
+        elif model.provider == "opencode-go":
+            body["max_tokens"] = limit
         else:
             body["max_completion_tokens"] = limit
     if model.temperature is not None:
-        body["temperature"] = model.temperature
+        (body["generationConfig"] if google_wire else body)["temperature"] = model.temperature
     if model.reasoning_effort is not None:
         body["reasoning_effort"] = model.reasoning_effort
+    if model.provider == "opencode-go":
+        headers["x-opencode-session"] = str(uuid4())
     try:
         response = await client.post(url, headers=headers, json=body)
     except httpx.TransportError as exc:
@@ -95,8 +123,13 @@ async def infer(client, model, chat, limit):
         )
     try:
         data = response.json()
-        usage = data["usage"]
-        if model.provider == "anthropic":
+        usage = data["usageMetadata"] if google_wire else data["usage"]
+        if google_wire:
+            parts = data["candidates"][0]["content"]["parts"]
+            answer = "".join(p["text"] for p in parts if "text" in p and not p.get("thought"))
+            inputs = usage["promptTokenCount"]
+            outputs = usage["totalTokenCount"] - inputs
+        elif model.provider == "anthropic":
             answer = "".join(b["text"] for b in data["content"] if b["type"] == "text")
             inputs, outputs = usage["input_tokens"], usage["output_tokens"]
             inputs += usage.get("cache_read_input_tokens", 0) + usage.get(

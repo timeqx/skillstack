@@ -65,6 +65,13 @@ def test_matrix_ci_and_version_comparison(tmp_path, monkeypatch):
     assert set(new["models"]["mock/demo"]["ablations"]) == {"json-envelope", "uppercase-reply"}
     diff = call(["diff", first.name, second.name])
     assert "repeat" in diff and "Skill version changed" in diff
+    strict = runner.invoke(app, ["diff", first.name, second.name, "--strict-comparability"])
+    assert (
+        strict.exit_code == 1
+        and "Incomparable experiments" in strict.output
+        and "repeat" in strict.output
+    )
+    call(["diff", first.name, first.name, "--strict-comparability", "--max-drop-pp", "0"])
     gate = ["diff", first.name, second.name, "--max-drop-pp", "0"]
     assert runner.invoke(app, gate).exit_code == 1  # Reverse order is missing.
     call([*gate, "--configuration", BASE])
@@ -88,6 +95,41 @@ def test_discovery_prefers_project_and_native_resources_are_scoped(tmp_path, mon
     (path / "run.py").write_text("raise RuntimeError")
     assert installed_skills("codex", project, home) == [path]
     assert set(resources(load_skill(path))) == {"SKILL.md", "references/word.md"}
+
+
+def test_strict_gate_allows_skill_revisions_and_rejects_native_identity_changes(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    runner = CliRunner()
+    assert runner.invoke(app, ["demo"]).exit_code == 0
+    first = next(ROOT.iterdir())
+    original = json.loads((first / "summary.json").read_bytes())
+    original["run"].update(
+        mode="native",
+        native={
+            "agent": "codex",
+            "weights_sha256": "weights-a",
+            "image_id": "image-a",
+            "resource_hashes": {"json-envelope": "revision-a"},
+        },
+    )
+    (first / "summary.json").write_text(json.dumps(original), encoding="utf-8")
+    second = ROOT / "candidate"
+    second.mkdir()
+    candidate = original["run"]["native"]
+    candidate["resource_hashes"]["json-envelope"] = "revision-b"
+    args = ["diff", first.name, second.name, "--strict-comparability"]
+    (second / "summary.json").write_text(json.dumps(original), encoding="utf-8")
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0 and "Skill version changed" in result.output
+    for field in ("agent", "weights_sha256", "image_id"):
+        previous = candidate[field]
+        candidate[field] = "changed"
+        (second / "summary.json").write_text(json.dumps(original), encoding="utf-8")
+        result = runner.invoke(app, args)
+        assert result.exit_code == 1 and f"native.{field}" in result.output
+        candidate[field] = previous
 
 
 def test_decoding_request_and_fence_contract(monkeypatch):

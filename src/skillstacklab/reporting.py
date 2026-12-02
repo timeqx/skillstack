@@ -50,7 +50,7 @@ def terminal(summary):
 
 def scope_text(summary):
     if summary["run"].get("mode") == "native":
-        return "Native mode evaluates discovery and tool use inside an isolated agent runtime."
+        return "Experimental native mode evaluates discovery and tool use inside an isolated agent runtime."
     return SCOPE
 
 

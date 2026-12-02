@@ -56,7 +56,7 @@ class Suite(Schema):
 
 
 class Model(Schema):
-    provider: Literal["mock", "openai", "anthropic", "local"]
+    provider: Literal["mock", "openai", "anthropic", "gemini", "opencode-go", "local"]
     model: Text
     input_per_million: Rate | None = None
     output_per_million: Rate | None = None
@@ -76,7 +76,7 @@ class Model(Schema):
             self.provider == "mock" or (self.provider == "anthropic" and self.temperature > 1)
         ):
             raise ValueError("Unsupported temperature for this provider")
-        if self.provider in {"openai", "anthropic"} and (
+        if self.provider in {"openai", "anthropic", "gemini", "opencode-go"} and (
             not self.input_per_million or not self.output_per_million
         ):
             raise ValueError("Set positive input_per_million and output_per_million prices")
@@ -104,6 +104,8 @@ class Settings(Schema):
     system_prompt: Text = "Complete the user's task. Return your final answer."
     timeout_seconds: float = Field(90, gt=0, allow_inf_nan=False)
     native_max_requests: int = Field(4, ge=1, le=32)
+    native_context_tokens: int | None = Field(None, ge=512)
+    native_reasoning: Literal["auto", "on", "off"] = "auto"
 
     @model_validator(mode="after")
     def unique_models(self):

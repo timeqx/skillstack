@@ -26,9 +26,18 @@ jobs:
           wheel=$(python -c "from pathlib import Path; print(next(Path('dist').glob('*.whl')).resolve().as_posix())")
           cd "$RUNNER_TEMP"
           uv run --isolated --no-project --with "$wheel" skillstack demo
+  native-controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: docker build -t "localhost/skillstack-native:$(uv run --locked python -c 'from skillstacklab import __version__; print(__version__)')" native
+      - run: uv run --locked pytest -q tests/test_native_runtime.py
+        env:
+          SKILLSTACK_TEST_NATIVE: "1"
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, native-controls]
     runs-on: ubuntu-latest
     permissions:
       contents: write

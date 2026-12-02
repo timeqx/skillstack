@@ -196,7 +196,9 @@ def validate(
     installed: Annotated[
         Agent | None, typer.Option(help="Use skills discovered for this agent.")
     ] = None,
-    agent: Annotated[Agent | None, typer.Option(help="Benchmark an isolated native agent.")] = None,
+    agent: Annotated[
+        Agent | None, typer.Option(help="Benchmark an experimental isolated native agent.")
+    ] = None,
     weights: Annotated[Path | None, typer.Option(help="Local GGUF for native inference.")] = None,
     repeat: Annotated[int | None, typer.Option(min=1)] = None,
     max_combination: Annotated[int | None, typer.Option(min=1, max=2)] = None,
@@ -327,6 +329,13 @@ def diff(
     configuration: Annotated[
         str | None, typer.Option(help="Restrict this comparison to one configuration.")
     ] = None,
+    strict_comparability: Annotated[
+        bool,
+        typer.Option(
+            "--strict-comparability",
+            help="Reject different experimental settings or configuration plans before scoring.",
+        ),
+    ] = False,
 ):
     """Compare matching models and configurations on the same suite."""
     a, b = (read_summary(run_dir(i)) for i in (before, after))
@@ -335,20 +344,29 @@ def diff(
     count = 0
     breached = False
     left, right = a["run"], b["run"]
-    fields = ["mode", "native"]
+    fields = ["mode", "version", "configurations", "ablation_stack"]
     differences = [k for k in fields if left.get(k) != right.get(k)]
+    for field in ("agent", "image_id", "weights_sha256"):
+        if left.get("native", {}).get(field) != right.get("native", {}).get(field):
+            differences.append(f"native.{field}")
     differences.extend(
         k
         for k in sorted(left["settings"].keys() | right["settings"].keys())
         if left["settings"].get(k) != right["settings"].get(k)
     )
     if differences:
+        if strict_comparability:
+            raise ValueError("Incomparable experiments: " + ", ".join(differences))
         typer.echo("Comparison warning: settings differ in " + ", ".join(differences), err=True)
     for skill in sorted(left["skills"].keys() & right["skills"].keys()):
-        if left["skills"][skill] != right["skills"][skill]:
-            console.print(
-                f"Skill version changed: {skill}  {left['skills'][skill][:12]} → {right['skills'][skill][:12]}"
-            )
+        old_hash = (
+            left.get("native", {}).get("resource_hashes", {}).get(skill, left["skills"][skill])
+        )
+        new_hash = (
+            right.get("native", {}).get("resource_hashes", {}).get(skill, right["skills"][skill])
+        )
+        if old_hash != new_hash:
+            console.print(f"Skill version changed: {skill}  {old_hash[:12]} → {new_hash[:12]}")
     if max_drop_pp is not None:
         for model, data in a["models"].items():
             required = {configuration} if configuration else data["configurations"].keys()
