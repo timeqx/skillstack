@@ -1,29 +1,45 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ s.run.suite }} · SkillStack</title>
 <style>
-:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}
-body{max-width:68rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
-h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.35em 0}
-small,caption{opacity:.78}article,details{margin:2rem 0}.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:.55rem .7rem;border-bottom:1px solid #8886;text-align:left}
-caption{text-align:left;padding:.5rem 0}summary{cursor:pointer}code{overflow-wrap:anywhere}
-</style>
-<main>
-<header><small>SkillStack / instruction benchmark</small><h1>{{ s.run.suite }}</h1>
-<p>{{ s.run.planned_calls }} observations · {{ s.run.settings.repeat }} trial(s) · {{ s.run.created_utc }}</p></header>
+:root{color-scheme:dark;font:15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;background:#101110;color:#f1f1ec;--line:#393c38;--muted:#bec1ba}
+*{box-sizing:border-box}body{max-width:68rem;margin:auto;padding:clamp(14px,4vw,52px)}header{display:flex;align-items:baseline;justify-content:space-between;gap:1em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3,p,dl,figure{margin:0}h1,h2,h3{line-height:1.2}h1{font-size:clamp(1.8rem,4vw,3rem);margin:.55em 0 .15em;letter-spacing:-.04em}h2{font-size:1.15rem}h3{font-size:1rem}.brand{font-size:1.4rem;letter-spacing:-.06em;font-weight:750;color:#f5f5f0}.brand b{color:#a7d7b4}
+.sub,small,dt,caption{color:var(--muted)}article{margin:1.5rem 0 2.4rem}.card{border:1px solid #454843;border-radius:15px;background:#1d1f1d;padding:clamp(14px,2.6vw,28px)}.cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}.cardhead small{text-align:right;overflow-wrap:anywhere}
+.label{font-size:.73rem;text-transform:uppercase;letter-spacing:.09em;color:#c7cbc2;font-weight:600}.scroll{max-width:100%;overflow:auto}.scroll:focus-visible,summary:focus-visible{outline:2px solid #b5e2bd;outline-offset:2px}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}th,td{text-align:left;padding:.65rem .5rem;border-bottom:1px solid var(--line)}.matrix{border-collapse:separate;border-spacing:4px;table-layout:fixed}.matrix th,.matrix td{border:0;text-align:center;overflow-wrap:anywhere;line-height:1.25}.matrix thead th{font-size:.83rem;font-weight:550;color:#d2d5ce}.matrix tbody th{text-align:left;font-size:.83rem}.matrix td{border-radius:6px;font-weight:650;height:3.25rem}.matrix th,.matrix td{min-width:6rem}
+.empty{background:#292b29;color:#a7aba4}.flat{background:#3c423e;color:#e8eee8}.neg{background:#f1c7c9;color:#46232b}.neg.strong{background:#9e2441;color:white}.pos{background:#cbe8d2;color:#203c2c}.pos.strong{background:#387547;color:white}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.25rem;color:#d0d3ca;font-size:.8rem;margin:.8rem 0 0}.dot{display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.35em}.red{background:#d4506a}.green{background:#70b780}.gray{background:#8d9890}
+.recommend{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.25rem}.winner{font-size:1.25rem;font-weight:650;margin:.5rem 0 .85rem}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.metrics dt{font-size:.83rem}.metrics dd{margin:.15em 0 0;font-size:1.4rem;font-weight:650;font-variant-numeric:tabular-nums}.success{color:#a3d8ad}.note{font-size:.82rem;color:var(--muted);margin-top:.9rem}
+details{border-bottom:1px solid var(--line);padding:.85rem 0}details summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:.7em}.numbers{min-width:42rem;font-size:.87rem}.numbers th{font-weight:600}.numbers thead th{color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}footer p+p{margin-top:.5rem}code, .winner,h2,h1{overflow-wrap:anywhere}caption{text-align:left;font-size:.82rem;padding:.3rem 0}
+@media(max-width:520px){.cardhead{align-items:start}.metrics dd{font-size:1.1rem}.matrix th,.matrix td{font-size:.8rem}.legend{gap:.25rem .65rem}}
+@media print{body{max-width:none;padding:0}.card,.matrix td{print-color-adjust:exact}.scroll{overflow:visible}.card{break-inside:avoid}}
+</style></head><body><main>
+<header><span class="brand">skillstack<b>.</b></span><small>{{ s.run.mode|capitalize }} benchmark · {{ s.run.created_utc[:10] }}</small></header>
+<h1>{{ s.run.suite }}</h1><p class="sub">{{ s.run.planned_calls }} observations · {{ s.run.settings.repeat }} trial(s) per task · {{ s.models|length }} model(s)</p>
 {% for model,data in s.models.items() %}
-<article><h2>{{ model }}</h2>
-{% if model.startswith("mock/") %}<p>Synthetic offline demo. Token counts use UTF-8 bytes and scores describe the fixture responder.</p>{% endif %}
-<div class="scroll"><table><caption>Success by configuration. Intervals resample tasks with all paired trials.</caption>
-<thead><tr><th>Configuration</th><th>Passed</th><th>Success (95% CI)</th><th>Baseline lift</th><th>Input / output tokens</th><th>Estimated USD</th><th>Median / p95 seconds</th></tr></thead>
-<tbody>{% for name,v in data.configurations.items() %}<tr><th>{{ name }}</th><td>{{ v.passes }}/{{ v.observations }}</td><td>{{ "%.0f%%"|format(v.rate*100) }} ({{ "%.0f–%.0f%%"|format(v.rate_ci95[0]*100,v.rate_ci95[1]*100) }})</td><td>{{ v.lift|pp }}</td><td>{{ v.input_tokens }} / {{ v.output_tokens }}</td><td>{{ "%.6f"|format(v.estimated_usd) }}</td><td>{{ "%.2f / %.2f"|format(v.median_s,v.p95_s) }}</td></tr>{% endfor %}</tbody></table></div>
-{% for p in data.pairs %}<section><h3>{{ p.pair }}</h3><p>Interaction <strong>{{ p.interaction|pp }}</strong> (95% CI {{ p.ci95[0]|pp }} to {{ p.ci95[1]|pp }}).
-Combined vs. best single <strong>{{ p.vs_best_single|pp }}</strong>. Combined vs. baseline <strong>{{ p.vs_baseline|pp }}</strong>.</p></section>{% endfor %}
-<details><summary>Task regressions against baseline</summary>{% for name,v in data.configurations.items() %}<h3>{{ name }}</h3><p>{% for task,trial in v.regressions %}{{ task }} (trial {{ trial }}){% if not loop.last %}, {% endif %}{% else %}None observed.{% endfor %}</p>{% endfor %}</details></article>{% endfor %}
-<footer><p>{{ scope }}</p><p>Interaction = paired rate − first skill rate − second skill rate + baseline rate. A negative value measures a shortfall against additive gains. The baseline and best-single comparisons measure observed performance loss.</p>
-<p>Estimated costs use configured token prices. {{ s.accounting.unconfirmed_attempts }} unconfirmed request(s) reserved USD {{ "%.6f"|format(s.accounting.unconfirmed_reserved_usd) }}.</p>
-<small>Experiment fingerprint <code>{{ s.run.fingerprint }}</code></small></footer></main></html>
+{% set view = view_for(data) %}{% set winner = data.configurations[view.best] %}
+<article><section class="card"><div class="cardhead"><h2>Skill compatibility</h2><small>{{ model }}</small></div>
+{% if data.pairs %}
+<figure><figcaption class="label">Skill compatibility matrix · {% if model.startswith('mock/') %}synthetic{% else %}measured{% endif %} · pp</figcaption>
+{% if view.ordered %}<p class="note">Rows give the first skill and columns give the second.</p>{% endif %}
+<div class="scroll" tabindex="0" role="region" aria-label="Skill compatibility matrix"><table class="matrix" style="min-width:{{ (view.skills|length + 1) * 5.2 }}rem"><thead><tr><td></td>{% for skill in view.skills %}<th scope="col">{{ skill }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in view.grid %}{% set first=view.skills[loop.index0] %}<tr><th scope="row">{{ first }}</th>{% for pair in row %}{% set second=view.skills[loop.index0] %}
+{% if first == second %}<td class="empty" aria-label="Same skill">—</td>{% elif pair is none %}<td class="empty">Untested</td>{% else %}{% set effect=pair.interaction %}<td class="{{ 'neg' if effect < -0.0005 else 'pos' if effect > 0.0005 else 'flat' }}{% if effect|abs >= 0.10 %} strong{% endif %}" title="{{ pair.pair }}: {{ effect|pp }}; 95% CI {{ pair.ci95[0]|pp }} to {{ pair.ci95[1]|pp }}">{{ effect|signed }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<div class="legend"><span><i class="dot red"></i>Negative interaction</span><span><i class="dot green"></i>Positive interaction</span><span><i class="dot gray"></i>Zero interaction</span></div></figure>
+{% else %}<p class="sub">This run contains no paired observations.</p>{% endif %}
+<section class="recommend"><h3>Recommended configuration</h3><p class="winner">{{ view.best|display_name }}</p><dl class="metrics">
+<div><dt>Success</dt><dd class="success">{{ "%g%%"|format((winner.rate*100)|round(1)) }}</dd></div><div><dt>Baseline lift</dt><dd>{{ winner.lift|signed }} pp</dd></div><div><dt>Token overhead</dt><dd>{% if view.overhead is not none %}{{ view.overhead|signed }}%{% else %}N/A{% endif %}</dd></div></dl>
+<p class="note">Highest observed success in this run. Ties favor fewer tokens per observation. Token overhead is relative to baseline.</p></section></section>
+{% if model.startswith('mock/') %}<p class="note">Synthetic offline demo. Token counts use UTF-8 bytes.</p>{% endif %}
+<details open><summary>Configuration results</summary><div class="scroll" tabindex="0" role="region" aria-label="Configuration results"><table class="numbers"><thead><tr><th>Configuration</th><th>Passed</th><th>Success (95% CI)</th><th>Baseline lift</th><th>Input / output tokens</th><th>Est. USD</th><th>Median / p95 seconds</th></tr></thead><tbody>
+{% for name,v in data.configurations.items() %}<tr><th scope="row">{{ name|display_name }}</th><td>{{ v.passes }}/{{ v.observations }}</td><td>{{ "%.1f%% (%.1f–%.1f%%)"|format(v.rate*100,v.rate_ci95[0]*100,v.rate_ci95[1]*100) }}</td><td>{{ v.lift|pp }}</td><td>{{ v.input_tokens }} / {{ v.output_tokens }}</td><td>{{ "%.6f"|format(v.estimated_usd) }}</td><td>{{ "%.2f / %.2f"|format(v.median_s,v.p95_s) }}</td></tr>{% endfor %}</tbody></table></div></details>
+{% if data.pairs %}<details><summary>Pair comparisons and uncertainty</summary><ul>{% for p in data.pairs %}<li><strong>{{ p.pair }}</strong> · {{ p.interaction|pp }} interaction (95% CI {{ p.ci95[0]|pp }} to {{ p.ci95[1]|pp }}) · {{ p.vs_best_single|pp }} vs. best single · {{ p.vs_baseline|pp }} vs. baseline</li>{% endfor %}</ul></details>{% endif %}
+{% if data.order_effects %}<details open><summary>Skill order sensitivity</summary>{% for item in data.order_effects %}<p>{{ item.forward }} → {{ item.reverse }} · {{ item.delta|pp }} (95% CI {{ item.ci95[0]|pp }} to {{ item.ci95[1]|pp }})</p>{% endfor %}</details>{% endif %}
+{% if data.ablations %}<details open><summary>Skill removal effects</summary>{% for name,item in data.ablations.items() %}<p>Remove {{ name }} · {{ item.delta|pp }} vs. full stack (95% CI {{ item.ci95[0]|pp }} to {{ item.ci95[1]|pp }})</p>{% endfor %}</details>{% endif %}
+{% if view.efficiency %}<details><summary>Token efficiency ranking</summary><p class="note">Baseline lift in percentage points per 1,000 mean total tokens per observation.</p><ol>{% for name,value in view.efficiency %}<li>{{ name }} · {{ "%+.2f"|format(value) }}</li>{% endfor %}</ol></details>{% endif %}
+<details><summary>Task regressions against baseline</summary>{% for name,v in data.configurations.items() %}<p><strong>{{ name|display_name }}</strong> · {% for task,trial in v.regressions %}{{ task }} (trial {{ trial }}){% if not loop.last %}, {% endif %}{% else %}None observed.{% endfor %}</p>{% endfor %}</details>
+{% if 'failures' in winner %}<details><summary>Failed assertions by task</summary>{% for name,v in data.configurations.items() %}<h3>{{ name|display_name }}</h3><ul>{% for item in v.failures %}<li>{{ item.task }} · trial {{ item.trial }}{% for rule in item.assertions %}<br>#{{ rule.index }} {{ rule.type }}{% if rule.path %} at <code>{{ rule.path }}</code>{% endif %}{% if 'value' in rule %} · expected <code>{{ rule.value|tojson }}</code>{% endif %}{% endfor %}</li>{% else %}<li>All assertions passed.</li>{% endfor %}</ul>{% endfor %}</details>{% endif %}
+</article>{% endfor %}
+<footer><p>{{ scope }} Interaction equals paired success minus both individual success rates plus baseline success. Confidence intervals resample tasks with their paired trials.</p>
+<p>Costs are estimates at configured prices. Provider billing can differ. {{ s.accounting.unconfirmed_attempts }} unconfirmed request(s) reserved USD {{ "%.6f"|format(s.accounting.unconfirmed_reserved_usd) }}.</p><p>Experiment fingerprint <code>{{ s.run.fingerprint }}</code></p></footer></main></body></html>

@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "mode": "instruction",
+  "suite": "python-change-review",
+  "suite_sha256": "b9272b845ab2e0a569df4797ffe070b568000c27f19615c47edf8c976341676e",
+  "skills": {
+    "contract-review": "2b6191eeda14d00a8b8ba1eb1374c6791e3dba305ba5b2f11e4f268bba4d77a2",
+    "data-flow": "1a01276660ca1e04ed627cdb1d0e7a50c99c210eb95b96caf9089e204753b073",
+    "privacy-review": "57aa3ce5ea1756b08d10d0aeea3f62fe111ad945d08b6c3a5edbef8320289b18",
+    "structured-findings": "e2f69e1c657b1f397d9540d20a3468a4a3be321e2362ab67f478cee4c1bdc99c"
+  },
+  "settings": {
+    "models": [
+      {
+        "provider": "local",
+        "model": "qwen2.5-coder-1.5b-q4",
+        "input_per_million": null,
+        "output_per_million": null,
+        "local_port": 18875,
+        "temperature": null,
+        "reasoning_effort": null
+      }
+    ],
+    "repeat": 2,
+    "seed": 42,
+    "max_input_tokens": 3072,
+    "max_output_tokens": 72,
+    "retain_responses": true,
+    "system_prompt": "Complete the user's task. Return your final answer.",
+    "timeout_seconds": 90
+  },
+  "configurations": [
+    "(baseline)",
+    "contract-review",
+    "contract-review + data-flow",
+    "contract-review + privacy-review",
+    "contract-review + structured-findings",
+    "data-flow",
+    "data-flow + privacy-review",
+    "data-flow + structured-findings",
+    "privacy-review",
+    "privacy-review + structured-findings",
+    "structured-findings"
+  ],
+  "planned_calls": 264,
+  "fingerprint": "76ef0983e85b0a4cde70106911e3617ece999d4c4d0ddc50157a9df94034af5c",
+  "created_utc": "2026-12-02T08:18:55.256247+00:00"
+}

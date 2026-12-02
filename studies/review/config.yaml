@@ -1,0 +1,13 @@
+models:
+  - provider: local
+    model: qwen2.5-coder-1.5b-q4
+    local_port: 18875
+repeat: 2
+seed: 42
+concurrency: 1
+max_input_tokens: 3072
+max_output_tokens: 72
+max_cost: 0.0
+max_calls: 264
+retries: 0
+retain_responses: true

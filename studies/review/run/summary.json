@@ -1,0 +1,2698 @@
+{
+  "run": {
+    "version": "0.2.0",
+    "mode": "instruction",
+    "suite": "python-change-review",
+    "suite_sha256": "80e10fbff2cd8a0bc1247ddde811f3060e56bcd3f1e78c6fe307fe064c513300",
+    "skills": {
+      "contract-review": "2b6191eeda14d00a8b8ba1eb1374c6791e3dba305ba5b2f11e4f268bba4d77a2",
+      "data-flow": "1a01276660ca1e04ed627cdb1d0e7a50c99c210eb95b96caf9089e204753b073",
+      "privacy-review": "57aa3ce5ea1756b08d10d0aeea3f62fe111ad945d08b6c3a5edbef8320289b18",
+      "structured-findings": "e2f69e1c657b1f397d9540d20a3468a4a3be321e2362ab67f478cee4c1bdc99c"
+    },
+    "settings": {
+      "models": [
+        {
+          "provider": "local",
+          "model": "qwen2.5-coder-1.5b-q4",
+          "input_per_million": null,
+          "output_per_million": null,
+          "local_port": 18875,
+          "temperature": null,
+          "reasoning_effort": null
+        }
+      ],
+      "repeat": 2,
+      "seed": 42,
+      "max_input_tokens": 3072,
+      "max_output_tokens": 72,
+      "retain_responses": true,
+      "system_prompt": "Complete the user's task. Return your final answer.",
+      "timeout_seconds": 90
+    },
+    "configurations": [
+      "(baseline)",
+      "contract-review",
+      "contract-review + data-flow",
+      "contract-review + privacy-review",
+      "contract-review + structured-findings",
+      "data-flow",
+      "data-flow + privacy-review",
+      "data-flow + structured-findings",
+      "privacy-review",
+      "privacy-review + structured-findings",
+      "structured-findings"
+    ],
+    "planned_calls": 264,
+    "fingerprint": "f88f5a92357809ed2e03563deae9c787a17a52a7baf7fb8e11974654f130db88",
+    "created_utc": "2026-12-02T08:26:16.539449+00:00"
+  },
+  "accounting": {
+    "attempts": 264,
+    "unconfirmed_attempts": 0,
+    "unconfirmed_reserved_usd": 0
+  },
+  "models": {
+    "local/qwen2.5-coder-1.5b-q4": {
+      "configurations": {
+        "(baseline)": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 1972,
+          "output_tokens": 374,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6886699499991664,
+          "p95_s": 0.7821223999999347,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "contract-review": {
+          "passes": 11,
+          "observations": 24,
+          "rate": 0.4583333333333333,
+          "rate_ci95": [
+            0.20833333333333334,
+            0.7083333333333334
+          ],
+          "lift": 0.041666666666666664,
+          "lift_ci95": [
+            0.0,
+            0.125
+          ],
+          "trial_rate_sd": 0.04166666666666666,
+          "input_tokens": 2908,
+          "output_tokens": 376,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6887986500005354,
+          "p95_s": 0.7560998999979347,
+          "assertion_rate": 0.4583333333333333,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.5,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "contract-review + data-flow": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3724,
+          "output_tokens": 372,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.695870500003366,
+          "p95_s": 0.8109296000038739,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "contract-review + privacy-review": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3796,
+          "output_tokens": 374,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6938121499988483,
+          "p95_s": 0.753064299999096,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "contract-review + structured-findings": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3748,
+          "output_tokens": 374,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6954554500007362,
+          "p95_s": 0.7841550000011921,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "data-flow": {
+          "passes": 8,
+          "observations": 24,
+          "rate": 0.3333333333333333,
+          "rate_ci95": [
+            0.08333333333333333,
+            0.6666666666666666
+          ],
+          "lift": -0.08333333333333333,
+          "lift_ci95": [
+            -0.25,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 2788,
+          "output_tokens": 374,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.678260799999407,
+          "p95_s": 0.7704446999996435,
+          "assertion_rate": 0.3333333333333333,
+          "regressions": [
+            [
+              "review-01",
+              1
+            ],
+            [
+              "review-01",
+              2
+            ]
+          ],
+          "task_rates": {
+            "review-01": 0.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "data-flow + privacy-review": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3676,
+          "output_tokens": 376,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6746599000034621,
+          "p95_s": 0.8102386000027764,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "data-flow + structured-findings": {
+          "passes": 8,
+          "observations": 24,
+          "rate": 0.3333333333333333,
+          "rate_ci95": [
+            0.08333333333333333,
+            0.6666666666666666
+          ],
+          "lift": -0.08333333333333333,
+          "lift_ci95": [
+            -0.25,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3628,
+          "output_tokens": 372,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6999653999955626,
+          "p95_s": 0.7966379999998026,
+          "assertion_rate": 0.3333333333333333,
+          "regressions": [
+            [
+              "review-01",
+              1
+            ],
+            [
+              "review-01",
+              2
+            ]
+          ],
+          "task_rates": {
+            "review-01": 0.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "privacy-review": {
+          "passes": 7,
+          "observations": 24,
+          "rate": 0.2916666666666667,
+          "rate_ci95": [
+            0.041666666666666664,
+            0.5416666666666666
+          ],
+          "lift": -0.125,
+          "lift_ci95": [
+            -0.3333333333333333,
+            0.0
+          ],
+          "trial_rate_sd": 0.04166666666666666,
+          "input_tokens": 2860,
+          "output_tokens": 367,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6788263000016741,
+          "p95_s": 0.8374374000050011,
+          "assertion_rate": 0.2916666666666667,
+          "regressions": [
+            [
+              "review-02",
+              2
+            ],
+            [
+              "review-05",
+              1
+            ],
+            [
+              "review-05",
+              2
+            ]
+          ],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 0.5,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 0.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-02",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "privacy-review + structured-findings": {
+          "passes": 8,
+          "observations": 24,
+          "rate": 0.3333333333333333,
+          "rate_ci95": [
+            0.08333333333333333,
+            0.5833333333333334
+          ],
+          "lift": -0.08333333333333333,
+          "lift_ci95": [
+            -0.25,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 3700,
+          "output_tokens": 368,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.670358600000327,
+          "p95_s": 0.776180499997281,
+          "assertion_rate": 0.3333333333333333,
+          "regressions": [
+            [
+              "review-05",
+              1
+            ],
+            [
+              "review-05",
+              2
+            ]
+          ],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 0.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "structured-findings": {
+          "passes": 10,
+          "observations": 24,
+          "rate": 0.4166666666666667,
+          "rate_ci95": [
+            0.16666666666666666,
+            0.6666666666666666
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 2812,
+          "output_tokens": 372,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6799861500003317,
+          "p95_s": 0.7663586999988183,
+          "assertion_rate": 0.4166666666666667,
+          "regressions": [],
+          "task_rates": {
+            "review-01": 1.0,
+            "review-02": 1.0,
+            "review-03": 0.0,
+            "review-04": 0.0,
+            "review-05": 1.0,
+            "review-06": 0.0,
+            "review-07": 1.0,
+            "review-08": 0.0,
+            "review-09": 0.0,
+            "review-10": 0.0,
+            "review-11": 0.0,
+            "review-12": 1.0
+          },
+          "failures": [
+            {
+              "task": "review-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "inverted_check",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "mutates_source",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_tenant_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "review-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "pair": "contract-review + data-flow",
+          "interaction": 0.041666666666666664,
+          "ci95": [
+            -0.125,
+            0.20833333333333334
+          ],
+          "vs_best_single": -0.04166666666666663,
+          "vs_baseline": 0.0
+        },
+        {
+          "pair": "contract-review + privacy-review",
+          "interaction": 0.08333333333333333,
+          "ci95": [
+            -0.08333333333333333,
+            0.2916666666666667
+          ],
+          "vs_best_single": -0.04166666666666663,
+          "vs_baseline": 0.0
+        },
+        {
+          "pair": "contract-review + structured-findings",
+          "interaction": -0.041666666666666664,
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "vs_best_single": -0.04166666666666663,
+          "vs_baseline": 0.0
+        },
+        {
+          "pair": "data-flow + privacy-review",
+          "interaction": 0.20833333333333334,
+          "ci95": [
+            0.041666666666666664,
+            0.4166666666666667
+          ],
+          "vs_best_single": 0.08333333333333337,
+          "vs_baseline": 0.0
+        },
+        {
+          "pair": "data-flow + structured-findings",
+          "interaction": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "vs_best_single": -0.08333333333333337,
+          "vs_baseline": -0.08333333333333333
+        },
+        {
+          "pair": "privacy-review + structured-findings",
+          "interaction": 0.041666666666666664,
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "vs_best_single": -0.08333333333333337,
+          "vs_baseline": -0.08333333333333333
+        }
+      ]
+    }
+  }
+}

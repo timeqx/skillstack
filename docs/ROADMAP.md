@@ -1,12 +1,12 @@
-# **SkillProof — CLI development plan**
+# **SkillStack — original development roadmap**
 
-**Name:** SkillProof\
-**Command:** `skillproof`\
+**Name:** SkillStack\
+**Command:** `skillstack` (also `skillstacklab`)\
 **Tagline:** Don't just install skills. Measure them.\
 **Type:** Open-source AI evaluation and benchmarking CLI\
 **Target users:** AI developers, agent skill creators, researchers and developers using AI coding assistants.
 
-I would position SkillProof as **a testing tool for AI skills, similar to how developers use unit tests to verify their code.**
+I would position SkillStack as **a testing tool for AI skills, similar to how developers use unit tests to verify their code.**
 
 Instead of trusting that an AI skill makes an agent smarter, developers can measure whether it actually improves performance, introduces regressions or wastes tokens.
 
@@ -42,7 +42,7 @@ Most importantly, it should answer questions like:
 - Did updating a skill introduce a regression?
 - Which combination of skills is most cost-effective for my model?
 
-We can retain SkillProof as our working title, but we should choose a distinct package name before publishing.
+The project uses SkillStack as its name and skillstacklab as its distribution name.
 
 ## **2. Product vision**
 
@@ -154,7 +154,7 @@ I recommend Python for this project. Unlike a performance-sensitive filesystem C
 
 ## **5. CLI experience**
 
-The following commands use `skillstacklab` as a provisional executable name, since `skillproof` is already occupied.
+Both `skillstacklab` and `skillstack` invoke the CLI.
 
 ### **Installation**
 
@@ -735,6 +735,6 @@ Open source · Cross-platform · Bring your own model
 
 **My recommended scope:** Build the lightweight evaluation engine first, but make skill interaction testing the flagship feature rather than just another A/B benchmarking tool.
 
-The proposed name, Python stack, MIT license, benchmark sizes and four-week roadmap are design decisions, not finalized requirements. The replacement name's availability still needs confirmation, the displayed results are synthetic, and no GitHub repository has been created or modified.
+This document preserves the original proposal and its illustrative examples. See the [changelog](../CHANGELOG.md) and [recorded studies](../studies/) for shipped functionality and measurements.
 
 I would avoid building a web dashboard, marketplace, autonomous skill generator or hosted service until the CLI itself proves useful. The scientific credibility of the results should be the project's biggest selling point.

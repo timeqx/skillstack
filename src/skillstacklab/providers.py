@@ -15,6 +15,7 @@ class Reply:
     text: str
     inputs: int
     outputs: int
+    trace: dict | None = None
 
 
 class ProviderError(ValueError):
@@ -24,8 +25,8 @@ class ProviderError(ValueError):
         self.retry_after = retry_after
 
 
-def messages(skills, prompt):
-    system = "\n\n".join([SYSTEM, *(s.instructions for s in skills)])
+def messages(skills, prompt, base=SYSTEM):
+    system = "\n\n".join([base, *(s.instructions for s in skills)])
     return [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
 
 
@@ -76,6 +77,10 @@ async def infer(client, model, chat, limit):
             body.update(max_tokens=limit, temperature=0)
         else:
             body["max_completion_tokens"] = limit
+    if model.temperature is not None:
+        body["temperature"] = model.temperature
+    if model.reasoning_effort is not None:
+        body["reasoning_effort"] = model.reasoning_effort
     try:
         response = await client.post(url, headers=headers, json=body)
     except httpx.TransportError as exc:

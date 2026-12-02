@@ -70,9 +70,19 @@ def summarize(spec, results, accounting):
                 "regressions": regressions,
                 "task_rates": task_rates,
             }
+            if any("failed_assertions" in r for r in rows):
+                metrics[name]["failures"] = [
+                    {
+                        "task": r["job"][2],
+                        "trial": r["job"][3],
+                        "assertions": r["failed_assertions"],
+                    }
+                    for r in rows
+                    if r.get("failed_assertions")
+                ]
         pairs = []
         for group, scores in sorted(rates.items()):
-            if " + " not in group:
+            if group.count(" + ") != 1:
                 continue
             a, b = group.split(" + ")
             effects = [v - rates[a][t] - rates[b][t] + rates[BASE][t] for t, v in scores.items()]
@@ -87,4 +97,25 @@ def summarize(spec, results, accounting):
                 }
             )
         summary["models"][model] = {"configurations": metrics, "pairs": pairs}
+        details = summary["models"][model]
+        for p in pairs:
+            a, b = p["pair"].split(" + ")
+            reverse = f"{b} + {a}"
+            if a < b and reverse in metrics:
+                delta = [v - rates[p["pair"]][t] for t, v in rates[reverse].items()]
+                details.setdefault("order_effects", []).append(
+                    {
+                        "forward": p["pair"],
+                        "reverse": reverse,
+                        "delta": fmean(delta),
+                        "ci95": interval(delta, seed),
+                    }
+                )
+        if stack := spec.get("ablation_stack"):
+            full = " + ".join(stack)
+            details["ablations"] = {}
+            for skill in stack:
+                subset = " + ".join(s for s in stack if s != skill)
+                delta = [v - rates[full][t] for t, v in rates[subset].items()]
+                details["ablations"][skill] = {"delta": fmean(delta), "ci95": interval(delta, seed)}
     return summary

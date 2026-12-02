@@ -21,9 +21,12 @@ class Assertion(Schema):
     type: Literal["json_valid", "json_equals", "json_contains", "equals", "contains"]
     path: str = ""
     value: JsonValue = None
+    allow_markdown_fence: bool = False
 
     @model_validator(mode="after")
     def arguments(self):
+        if self.allow_markdown_fence and not self.type.startswith("json_"):
+            raise ValueError("allow_markdown_fence applies to JSON assertions")
         if (self.type != "json_valid") != ("value" in self.model_fields_set):
             raise ValueError("Only json_valid omits value")
         if self.type in {"contains", "equals"} and not isinstance(self.value, str):
@@ -58,6 +61,8 @@ class Model(Schema):
     input_per_million: Rate | None = None
     output_per_million: Rate | None = None
     local_port: int | None = Field(None, ge=1, le=65535)
+    temperature: float | None = Field(None, ge=0, le=2, allow_inf_nan=False)
+    reasoning_effort: Literal["low", "medium", "high"] | None = None
 
     @property
     def label(self):
@@ -65,6 +70,12 @@ class Model(Schema):
 
     @model_validator(mode="after")
     def prices(self):
+        if self.reasoning_effort and self.provider != "openai":
+            raise ValueError("reasoning_effort requires an OpenAI model that supports it")
+        if self.temperature is not None and (
+            self.provider == "mock" or (self.provider == "anthropic" and self.temperature > 1)
+        ):
+            raise ValueError("Unsupported temperature for this provider")
         if self.provider in {"openai", "anthropic"} and (
             not self.input_per_million or not self.output_per_million
         ):
@@ -90,6 +101,9 @@ class Settings(Schema):
     max_calls: int = Field(2000, ge=1)
     max_cost: Rate = 1.0
     retain_responses: bool = False
+    system_prompt: Text = "Complete the user's task. Return your final answer."
+    timeout_seconds: float = Field(90, gt=0, allow_inf_nan=False)
+    native_max_requests: int = Field(4, ge=1, le=32)
 
     @model_validator(mode="after")
     def unique_models(self):
@@ -103,6 +117,7 @@ class Skill:
     name: str
     instructions: str
     digest: str
+    directory: Path | None = None
 
 
 class Frontmatter(Schema):
@@ -147,7 +162,7 @@ def load_skill(path):
     instructions = (match[2] or "").strip()
     if not instructions:
         raise ValueError(f"{file}: instruction mode needs a Markdown body")
-    return Skill(name, instructions, digest(content))
+    return Skill(name, instructions, digest(content), file.resolve().parent)
 
 
 def read_yaml(path, schema):

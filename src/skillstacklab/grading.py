@@ -1,4 +1,5 @@
 import json
+import re
 
 
 def _reject_constant(value):
@@ -10,14 +11,19 @@ def same_value(left, right):
 
 
 def grade(answer, assertions):
+    fence = re.fullmatch(
+        r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", answer.strip(), re.DOTALL | re.IGNORECASE
+    )
     try:
-        document = json.loads(answer, parse_constant=_reject_constant)
+        document = json.loads(fence[1] if fence else answer, parse_constant=_reject_constant)
         valid = True
     except ValueError:
         document, valid = None, False
     checks = []
     for rule in assertions:
-        if rule.type == "json_valid":
+        if fence and rule.type.startswith("json_") and not rule.allow_markdown_fence:
+            passed = False
+        elif rule.type == "json_valid":
             passed = valid
         elif rule.type == "equals":
             passed = answer.strip() == rule.value

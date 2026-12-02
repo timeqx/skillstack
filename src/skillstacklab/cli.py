@@ -16,6 +16,7 @@ from . import __version__
 from .analysis import summarize
 from .config import DATA, Settings, Suite, digest, load_skill, read_yaml
 from .engine import ROOT, execute, manifest, new_run, plan, run_dir, write_json
+from .native import Native, installed_skills
 from .providers import KEYS
 from .reporting import console, html_report, pp, read_summary, terminal
 
@@ -48,6 +49,19 @@ def credentials(settings):
         key = KEYS.get(model.provider)
         if key and not os.environ.get(key):
             raise ValueError(f"Set {key} for {model.label}")
+
+
+class Agent(str, Enum):
+    codex = "codex"
+    claude = "claude-code"
+
+
+@app.command()
+@command_errors
+def discover(agent: Annotated[Agent, typer.Option()] = Agent.codex):
+    """List installed skills, with project skills taking precedence over personal skills."""
+    for path in installed_skills(agent.value):
+        console.print(f"{path.name}  {path}")
 
 
 @app.command()
@@ -85,13 +99,43 @@ def doctor(config: Annotated[Path | None, typer.Option()] = None):
 
 
 def run_experiment(
-    settings, suite_path, skill_paths, max_combo, action, dry_run=False, resume=None
+    settings,
+    suite_path,
+    skill_paths,
+    max_combo,
+    action,
+    dry_run=False,
+    resume=None,
+    both_orders=False,
+    agent=None,
+    weights=None,
 ):
     raw_suite = suite_path.read_bytes()
     suite = Suite.model_validate(yaml.safe_load(raw_suite.decode("utf-8-sig")))
     skills = [load_skill(p) for p in skill_paths]
-    jobs = plan(settings, suite, skills, max_combo)
-    spec = manifest(settings, suite, digest(raw_suite), skills, jobs)
+    ablate = action == "ablate"
+    if agent and (
+        not weights or len(settings.models) != 1 or settings.models[0].provider != "local"
+    ):
+        raise ValueError("Native mode needs --weights FILE and one local model in --config")
+    if agent and (
+        both_orders
+        or settings.models[0].temperature is not None
+        or settings.models[0].input_per_million
+        or settings.models[0].output_per_million
+    ):
+        raise ValueError(
+            "Native discovery controls skill order and decoding. Use an unpriced local model."
+        )
+    if weights and not agent:
+        raise ValueError("--weights requires --agent")
+    jobs = plan(settings, suite, skills, max_combo, both_orders=both_orders, ablate=ablate)
+    native = (
+        Native.prepare(agent.value, weights, skills)
+        if agent and not (dry_run or action == "validate")
+        else None
+    )
+    spec = manifest(settings, suite, digest(raw_suite), skills, jobs, ablate=ablate, native=native)
     ceiling = sum(m.cost(settings.max_input_tokens, settings.max_output_tokens) for m, *_ in jobs)
     console.print(
         f"{suite.name} · {len(suite.tasks)} tasks · {len(spec['configurations'])} configurations · {len(settings.models)} model(s) · {settings.repeat} trial(s)"
@@ -99,6 +143,10 @@ def run_experiment(
     console.print(
         f"{len(jobs)} planned calls · first-attempt ceiling USD {ceiling:.6f} · spending limit USD {settings.max_cost:.6f}"
     )
+    if agent:
+        console.print(
+            f"{agent.value} · {len(jobs)} isolated sessions · up to {settings.native_max_requests} local requests each"
+        )
     if dry_run or action == "validate":
         return
     credentials(settings)
@@ -107,7 +155,15 @@ def run_experiment(
     with Progress(console=console, disable=not console.is_terminal, transient=True) as progress:
         task = progress.add_task("Evaluating", total=len(jobs))
         results, accounting = asyncio.run(
-            execute(folder, settings, spec, jobs, bool(resume), lambda: progress.advance(task))
+            execute(
+                folder,
+                settings,
+                spec,
+                jobs,
+                bool(resume),
+                lambda: progress.advance(task),
+                native=native,
+            )
         )
     saved_spec = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     summary = summarize(saved_spec, results, accounting)
@@ -121,6 +177,7 @@ def run_experiment(
 @app.command("matrix", help="Benchmark baseline, individual skills and pairs.")
 @app.command("compare", help="Compare two or more individual skills against a shared baseline.")
 @app.command("run", help="Benchmark the selected skills against a baseline.")
+@app.command("ablate", help="Compare the full stack with each skill removed in turn.")
 @command_errors
 def validate(
     ctx: typer.Context,
@@ -133,6 +190,14 @@ def validate(
         typer.Option("--skill", help="Skill directory or SKILL.md. Repeat to select several."),
     ] = None,
     skills: Annotated[Path | None, typer.Option(help="Directory containing skill folders.")] = None,
+    both_orders: Annotated[
+        bool, typer.Option(help="Measure each pair in both instruction orders.")
+    ] = False,
+    installed: Annotated[
+        Agent | None, typer.Option(help="Use skills discovered for this agent.")
+    ] = None,
+    agent: Annotated[Agent | None, typer.Option(help="Benchmark an isolated native agent.")] = None,
+    weights: Annotated[Path | None, typer.Option(help="Local GGUF for native inference.")] = None,
     repeat: Annotated[int | None, typer.Option(min=1)] = None,
     max_combination: Annotated[int | None, typer.Option(min=1, max=2)] = None,
     max_cost: Annotated[float | None, typer.Option(min=0)] = None,
@@ -149,6 +214,11 @@ def validate(
     settings = Settings.model_validate(settings.model_dump(exclude_unset=True) | overrides)
     suite_path = suite if suite is not None else path.parent / "benchmarks/skill-interference.yaml"
     paths = list(skill or ())
+    if installed:
+        discovered = installed_skills(installed.value)
+        if not discovered:
+            raise ValueError(f"No installed {installed.value} skills found")
+        paths.extend(discovered)
     if skills is not None or not paths:
         parent = skills if skills is not None else path.parent / "skills"
         if skills is not None or parent.exists():
@@ -168,6 +238,9 @@ def validate(
         action,
         dry_run,
         resume,
+        both_orders,
+        agent,
+        weights,
     )
 
 
@@ -240,17 +313,58 @@ def report(
 
 @app.command()
 @command_errors
-def diff(before: str, after: str):
+def diff(
+    before: str,
+    after: str,
+    max_drop_pp: Annotated[
+        float | None,
+        typer.Option(
+            min=0,
+            max=100,
+            help="Fail CI if any matched success rate drops by more percentage points.",
+        ),
+    ] = None,
+    configuration: Annotated[
+        str | None, typer.Option(help="Restrict this comparison to one configuration.")
+    ] = None,
+):
     """Compare matching models and configurations on the same suite."""
     a, b = (read_summary(run_dir(i)) for i in (before, after))
     if a["run"]["suite_sha256"] != b["run"]["suite_sha256"]:
         raise ValueError("The benchmark suite changed between runs")
     count = 0
+    breached = False
+    left, right = a["run"], b["run"]
+    fields = ["mode", "native"]
+    differences = [k for k in fields if left.get(k) != right.get(k)]
+    differences.extend(
+        k
+        for k in sorted(left["settings"].keys() | right["settings"].keys())
+        if left["settings"].get(k) != right["settings"].get(k)
+    )
+    if differences:
+        typer.echo("Comparison warning: settings differ in " + ", ".join(differences), err=True)
+    for skill in sorted(left["skills"].keys() & right["skills"].keys()):
+        if left["skills"][skill] != right["skills"][skill]:
+            console.print(
+                f"Skill version changed: {skill}  {left['skills'][skill][:12]} → {right['skills'][skill][:12]}"
+            )
+    if max_drop_pp is not None:
+        for model, data in a["models"].items():
+            required = {configuration} if configuration else data["configurations"].keys()
+            if model not in b["models"] or not set(required).issubset(
+                b["models"][model]["configurations"]
+            ):
+                raise ValueError(f"Quality gate missing required results for {model}")
     for model in sorted(a["models"].keys() & b["models"].keys()):
         old, new = (s["models"][model]["configurations"] for s in (a, b))
         for name in sorted(old.keys() & new.keys()):
+            if configuration is not None and name != configuration:
+                continue
             count += 1
             change = new[name]["rate"] - old[name]["rate"]
+            if max_drop_pp is not None and -change * 100 > max_drop_pp + 1e-9:
+                breached = True
             declines = [
                 t for t, v in new[name]["task_rates"].items() if v < old[name]["task_rates"][t]
             ]
@@ -259,3 +373,5 @@ def diff(before: str, after: str):
             )
     if not count:
         raise ValueError("Runs have no matching models and configurations")
+    if breached:
+        raise ValueError(f"Quality gate failed: drop exceeded {max_drop_pp:g} pp")

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skillstacklab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Measure how agent skills perform alone and in combination."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,7 +30,7 @@ dev = ["pytest>=8", "ruff>=0.11", "build>=1.2"]
 packages = ["src/skillstacklab"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/studies", "/uv.lock", "/.gitattributes", "/.github"]
+include = ["/src", "/tests", "/studies", "/docs", "/native", "/CONTRIBUTING.md", "/SECURITY.md", "/CHANGELOG.md", "/uv.lock", "/.gitattributes", "/.github"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

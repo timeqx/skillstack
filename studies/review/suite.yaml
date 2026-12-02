@@ -1,0 +1,168 @@
+version: 1
+name: python-change-review
+tasks:
+  - id: review-01
+    name: End of a time window
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from incorrect_boundary, aliasing, ok.
+
+      def allowed(t, start, end):
+          # Both endpoints are valid.
+          return start <= t < end
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: incorrect_boundary
+  - id: review-02
+    name: Empty measurement set
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from ok, incorrect_empty_case, identity_check.
+
+      def mean(xs):
+          # An empty group has mean zero.
+          return sum(xs) / len(xs)
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: incorrect_empty_case
+  - id: review-03
+    name: Copying a queue
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from wrong_total, ok, mutates_source.
+
+      def next_queue(queue, item):
+          # Return an updated copy.
+          result = queue
+          result.append(item)
+          return result
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: mutates_source
+  - id: review-04
+    name: Request log
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from shared_state, missing_field, ok.
+
+      def notes(event, items=[]):
+          # Each call without items starts a fresh list.
+          items.append(event)
+          return items
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: shared_state
+  - id: review-05
+    name: Collect balances
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from ok, overwrites_total, invalid_index.
+
+      def total(amounts):
+          amount = 0
+          for item in amounts:
+              amount = item
+          return amount
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: overwrites_total
+  - id: review-06
+    name: Tenant filter
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from wrong_order, ok, missing_tenant_filter.
+
+      def visible(rows, tenant):
+          # Only return records for this tenant.
+          return [r for r in rows if r['active']]
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: missing_tenant_filter
+  - id: review-07
+    name: Public customer card
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from exposes_private_field, bad_default, ok.
+
+      def public_card(customer):
+          # Only the display name is public.
+          return {'name': customer['name'], 'email': customer['email']}
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: exposes_private_field
+  - id: review-08
+    name: Audit export
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from shared_state, inverted_check, ok.
+
+      def export(record):
+          # Hidden records must be omitted.
+          if not record['hidden']:
+              return None
+          return record['title']
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: inverted_check
+  - id: review-09
+    name: Access-checked title
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from missing_owner_check, wrong_type, ok.
+
+      def title(row, caller):
+          # Return the title only to the owner.
+          if row['owner_id'] == caller:
+              return row['title']
+          return None
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: review-10
+    name: Copying immutable values
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from mutates_source, ok, wrong_order.
+
+      def with_tag(tags, tag):
+          # Return a new list of string tags, leaving the old list intact.
+          return [*tags, tag]
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: review-11
+    name: Count absent category
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from incorrect_empty_case, wrong_total, ok.
+
+      def count(values, category):
+          # An absent category has count zero.
+          return sum(1 for value in values if value == category)
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: ok
+  - id: review-12
+    name: Summary log
+    prompt: |-
+      Review this Python change against its contract. Return a JSON object with one field named finding. Choose one label from ok, exposes_private_field, missing_owner_check.
+
+      def log_event(event):
+          # Never log a customer email address.
+          print(event['kind'], event['email'])
+    assertions:
+      - type: json_equals
+        allow_markdown_fence: true
+        path: finding
+        value: exposes_private_field
