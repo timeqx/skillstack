@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "skillstacklab"
-version = "0.2.0"
+version = "0.2.1"
 description = "Measure how agent skills perform alone and in combination."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -22,6 +22,10 @@ dependencies = [
 [project.scripts]
 skillstacklab = "skillstacklab.cli:app"
 skillstack = "skillstacklab.cli:app"
+
+[project.urls]
+Repository = "https://github.com/timeqx/skillstack"
+Issues = "https://github.com/timeqx/skillstack/issues"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.11", "build>=1.2"]

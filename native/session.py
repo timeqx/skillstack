@@ -20,21 +20,34 @@ class Gateway(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path not in {"/v1/responses", "/v1/messages", "/v1/messages/count_tokens"}:
             return self.send_error(404)
-        size = int(self.headers.get("Content-Length", "0"))
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            return self.send_error(400, "Invalid Content-Length")
         if size <= 0 or size + 512 > settings["max_input_tokens"]:
             return self.send_error(413, "Native request exceeds input byte bound")
         if self.server.calls >= settings["native_max_requests"]:
             return self.send_error(429, "Native request limit reached")
-        self.server.calls += 1
-        body = json.loads(self.rfile.read(size))
+        try:
+            body = json.loads(self.rfile.read(size))
+        except (ValueError, UnicodeError):
+            return self.send_error(400, "Expected a JSON object")
+        if not isinstance(body, dict):
+            return self.send_error(400, "Expected a JSON object")
         if path == "/v1/responses" and "tools" in body:
             # llama.cpp implements function calls, including the Codex read-only shell tool.
+            if not isinstance(body["tools"], list) or not all(
+                isinstance(t, dict) for t in body["tools"]
+            ):
+                return self.send_error(400, "Expected a list of tools")
             body["tools"] = [t for t in body["tools"] if t.get("type") == "function"]
         field = "max_output_tokens" if path.endswith("/responses") else "max_tokens"
         if not path.endswith("/count_tokens"):
-            body[field] = min(
-                body.get(field) or settings["max_output_tokens"], settings["max_output_tokens"]
-            )
+            requested = body.get(field, settings["max_output_tokens"])
+            if type(requested) is not int or requested <= 0:
+                return self.send_error(400, "Expected a positive output token limit")
+            body[field] = min(requested, settings["max_output_tokens"])
+        self.server.calls += 1
         conn = http.client.HTTPConnection("127.0.0.1", 8081, timeout=settings["timeout_seconds"])
         try:
             conn.request(
@@ -56,6 +69,9 @@ class Gateway(BaseHTTPRequestHandler):
 def run(payload):
     settings = payload["settings"]
     agent = settings["agent"]
+    context_tokens = settings.get("native_context_tokens") or (
+        settings["max_input_tokens"] + settings["max_output_tokens"]
+    )
     work = Path("/tmp/project")
     work.mkdir()
     subprocess.run(["git", "init", "-q", str(work)], check=True)
@@ -89,8 +105,12 @@ def run(payload):
             "-t",
             "4",
             "-c",
-            str(settings["max_input_tokens"] + settings["max_output_tokens"]),
+            str(context_tokens),
+            "--cache-ram",
+            "0",
             "--jinja",
+            "--reasoning",
+            settings.get("native_reasoning", "auto"),
             "--seed",
             "42",
         ],
@@ -133,7 +153,7 @@ def run(payload):
                 "-c",
                 "model_providers.bench.request_max_retries=0",
                 "-c",
-                "model_context_window=" + str(settings["max_input_tokens"]),
+                "model_context_window=" + str(context_tokens),
                 "-c",
                 "developer_instructions=" + json.dumps(settings["system_prompt"]),
                 "-m",
@@ -208,7 +228,7 @@ def run(payload):
                     tools.extend(
                         b["name"] for b in e["message"]["content"] if b["type"] == "tool_use"
                     )
-        if not answers or not gateway.calls:
+        if not answers or not answers[-1].strip() or not gateway.calls:
             raise ValueError("No locally generated final response")
         return {
             "text": answers[-1],

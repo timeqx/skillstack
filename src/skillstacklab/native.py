@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
+from . import __version__
 from .config import fingerprint
 from .providers import ProviderError, Reply
 
@@ -72,7 +73,7 @@ class Native:
         )
         if runtime not in {"docker", "podman"} or not shutil.which(runtime):
             raise ValueError("Install Docker or Podman and build native/Dockerfile")
-        image = "localhost/skillstack-native:0.2.0"
+        image = f"localhost/skillstack-native:{__version__}"
         inspected = subprocess.run(
             [runtime, "image", "inspect", "--format", "{{.Id}}", image],
             capture_output=True,
@@ -103,6 +104,8 @@ class Native:
                         "timeout_seconds",
                         "system_prompt",
                         "native_max_requests",
+                        "native_context_tokens",
+                        "native_reasoning",
                     }
                 ),
                 "agent": self.agent,

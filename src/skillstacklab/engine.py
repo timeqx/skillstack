@@ -92,18 +92,28 @@ def manifest(settings, suite, suite_hash, skills, jobs, *, ablate=False, native=
         spec.update(mode="native", native=native.identity)
     else:
         spec["settings"].pop("native_max_requests")
+        spec["settings"].pop("native_context_tokens")
+        spec["settings"].pop("native_reasoning")
     return {**spec, "fingerprint": fingerprint(spec), "created_utc": datetime.now(UTC).isoformat()}
 
 
 def compatible(previous, current):
     if previous["fingerprint"] == current["fingerprint"]:
         return True
-    if previous["version"] != "0.1.0" or current["mode"] != "instruction":
+    if previous["version"] not in {"0.1.0", "0.2.0"} or current["mode"] != "instruction":
         return False
     old = {k: v for k, v in previous.items() if k not in {"fingerprint", "created_utc"}}
     old["version"] = current["version"]
     old["settings"] = Settings.model_validate(old["settings"]).model_dump(
-        exclude={"max_cost", "max_calls", "concurrency", "retries", "native_max_requests"}
+        exclude={
+            "max_cost",
+            "max_calls",
+            "concurrency",
+            "retries",
+            "native_max_requests",
+            "native_context_tokens",
+            "native_reasoning",
+        }
     )
     return fingerprint(old) == current["fingerprint"]
 
