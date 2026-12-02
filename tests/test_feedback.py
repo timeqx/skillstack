@@ -172,15 +172,21 @@ def test_decoding_request_and_fence_contract(monkeypatch):
     assert grade(answer + "\nunrelated", rules) == [False, False]
 
 
-def test_default_settings_resume_legacy_manifest():
+@pytest.mark.parametrize("study", ["formatting", "review"])
+def test_default_settings_resume_legacy_manifest(study):
     from pathlib import Path
 
-    previous = json.loads(
-        (Path(__file__).resolve().parents[1] / "studies/formatting/run/manifest.json").read_bytes()
-    )
+    folder = Path(__file__).resolve().parents[1] / "studies" / study
+    previous = json.loads((folder / "run/manifest.json").read_bytes())
     settings = Settings.model_validate(previous["settings"])
-    skills = [load_skill(p) for p in (DATA / "skills").iterdir()]
-    suite = read_yaml(DATA / "benchmarks/skill-interference.yaml", Suite)
+    skill_root = DATA / "skills" if study == "formatting" else folder / "skills"
+    skills = [load_skill(skill_root / name) for name in previous["skills"]]
+    path = (
+        DATA / "benchmarks/skill-interference.yaml"
+        if study == "formatting"
+        else folder / "suite.yaml"
+    )
+    suite = read_yaml(path, Suite)
     jobs = plan(settings, suite, skills, 2)
     current = manifest(settings, suite, previous["suite_sha256"], skills, jobs)
     assert compatible(previous, current)

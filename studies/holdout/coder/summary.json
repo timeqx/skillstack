@@ -1,0 +1,2064 @@
+{
+  "run": {
+    "version": "0.2.1",
+    "mode": "instruction",
+    "suite": "review-holdout",
+    "suite_sha256": "f9c85ea165952c23681fadd6cf83a59c0e6b146f20f656c11c8db4a77d12a46d",
+    "skills": {
+      "data-flow": "1a01276660ca1e04ed627cdb1d0e7a50c99c210eb95b96caf9089e204753b073",
+      "privacy-review": "57aa3ce5ea1756b08d10d0aeea3f62fe111ad945d08b6c3a5edbef8320289b18"
+    },
+    "settings": {
+      "models": [
+        {
+          "provider": "local",
+          "model": "qwen2.5-coder-1.5b-q4",
+          "input_per_million": null,
+          "output_per_million": null,
+          "local_port": 18875,
+          "temperature": null,
+          "reasoning_effort": null
+        }
+      ],
+      "repeat": 2,
+      "seed": 42,
+      "max_input_tokens": 3072,
+      "max_output_tokens": 72,
+      "retain_responses": true,
+      "system_prompt": "Complete the user's task. Return your final answer.",
+      "timeout_seconds": 90
+    },
+    "configurations": [
+      "(baseline)",
+      "data-flow",
+      "data-flow + privacy-review",
+      "privacy-review"
+    ],
+    "planned_calls": 144,
+    "fingerprint": "f0663bf106029f52ca92c712d4fea3704ef6e8daf18758bab962db0c012d7418",
+    "created_utc": "2026-12-02T09:32:03.177132+00:00"
+  },
+  "accounting": {
+    "attempts": 144,
+    "unconfirmed_attempts": 0,
+    "unconfirmed_reserved_usd": 0
+  },
+  "models": {
+    "local/qwen2.5-coder-1.5b-q4": {
+      "configurations": {
+        "(baseline)": {
+          "passes": 3,
+          "observations": 36,
+          "rate": 0.08333333333333333,
+          "rate_ci95": [
+            0.0,
+            0.2222222222222222
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.027777777777777776,
+          "input_tokens": 2846,
+          "output_tokens": 935,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.8620150500028103,
+          "p95_s": 2.5997396999955527,
+          "assertion_rate": 0.08333333333333333,
+          "regressions": [],
+          "task_rates": {
+            "holdout-01": 0.0,
+            "holdout-02": 0.0,
+            "holdout-03": 0.0,
+            "holdout-04": 0.5,
+            "holdout-05": 0.0,
+            "holdout-06": 0.0,
+            "holdout-07": 0.0,
+            "holdout-08": 0.0,
+            "holdout-09": 0.0,
+            "holdout-10": 0.0,
+            "holdout-11": 0.0,
+            "holdout-12": 0.0,
+            "holdout-13": 1.0,
+            "holdout-14": 0.0,
+            "holdout-15": 0.0,
+            "holdout-16": 0.0,
+            "holdout-17": 0.0,
+            "holdout-18": 0.0
+          },
+          "failures": [
+            {
+              "task": "holdout-14",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-17",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "wrong_order",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-14",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-17",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "wrong_order",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "data-flow": {
+          "passes": 0,
+          "observations": 36,
+          "rate": 0.0,
+          "rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "lift": -0.08333333333333333,
+          "lift_ci95": [
+            -0.2222222222222222,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 4070,
+          "output_tokens": 2478,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 2.615237399997568,
+          "p95_s": 3.859307799997623,
+          "assertion_rate": 0.0,
+          "regressions": [
+            [
+              "holdout-04",
+              1
+            ],
+            [
+              "holdout-13",
+              1
+            ],
+            [
+              "holdout-13",
+              2
+            ]
+          ],
+          "task_rates": {
+            "holdout-01": 0.0,
+            "holdout-02": 0.0,
+            "holdout-03": 0.0,
+            "holdout-04": 0.0,
+            "holdout-05": 0.0,
+            "holdout-06": 0.0,
+            "holdout-07": 0.0,
+            "holdout-08": 0.0,
+            "holdout-09": 0.0,
+            "holdout-10": 0.0,
+            "holdout-11": 0.0,
+            "holdout-12": 0.0,
+            "holdout-13": 0.0,
+            "holdout-14": 0.0,
+            "holdout-15": 0.0,
+            "holdout-16": 0.0,
+            "holdout-17": 0.0,
+            "holdout-18": 0.0
+          },
+          "failures": [
+            {
+              "task": "holdout-14",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-17",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "wrong_order",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-14",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-17",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "wrong_order",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "data-flow + privacy-review": {
+          "passes": 2,
+          "observations": 36,
+          "rate": 0.05555555555555555,
+          "rate_ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "lift": -0.027777777777777776,
+          "lift_ci95": [
+            -0.19444444444444445,
+            0.1388888888888889
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 5402,
+          "output_tokens": 2317,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 2.6625344500025676,
+          "p95_s": 4.376996099999815,
+          "assertion_rate": 0.05555555555555555,
+          "regressions": [
+            [
+              "holdout-04",
+              1
+            ],
+            [
+              "holdout-13",
+              1
+            ],
+            [
+              "holdout-13",
+              2
+            ]
+          ],
+          "task_rates": {
+            "holdout-01": 0.0,
+            "holdout-02": 0.0,
+            "holdout-03": 0.0,
+            "holdout-04": 0.0,
+            "holdout-05": 0.0,
+            "holdout-06": 0.0,
+            "holdout-07": 0.0,
+            "holdout-08": 0.0,
+            "holdout-09": 0.0,
+            "holdout-10": 0.0,
+            "holdout-11": 0.0,
+            "holdout-12": 0.0,
+            "holdout-13": 0.0,
+            "holdout-14": 0.0,
+            "holdout-15": 0.0,
+            "holdout-16": 0.0,
+            "holdout-17": 1.0,
+            "holdout-18": 0.0
+          },
+          "failures": [
+            {
+              "task": "holdout-14",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-14",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        },
+        "privacy-review": {
+          "passes": 2,
+          "observations": 36,
+          "rate": 0.05555555555555555,
+          "rate_ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "lift": -0.027777777777777776,
+          "lift_ci95": [
+            -0.19444444444444445,
+            0.1388888888888889
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 4178,
+          "output_tokens": 430,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.6098624499973084,
+          "p95_s": 2.387959799998498,
+          "assertion_rate": 0.05555555555555555,
+          "regressions": [
+            [
+              "holdout-04",
+              1
+            ],
+            [
+              "holdout-13",
+              1
+            ],
+            [
+              "holdout-13",
+              2
+            ]
+          ],
+          "task_rates": {
+            "holdout-01": 0.0,
+            "holdout-02": 0.0,
+            "holdout-03": 0.0,
+            "holdout-04": 0.0,
+            "holdout-05": 0.0,
+            "holdout-06": 0.0,
+            "holdout-07": 0.0,
+            "holdout-08": 0.0,
+            "holdout-09": 0.0,
+            "holdout-10": 0.0,
+            "holdout-11": 0.0,
+            "holdout-12": 0.0,
+            "holdout-13": 0.0,
+            "holdout-14": 0.0,
+            "holdout-15": 0.0,
+            "holdout-16": 0.0,
+            "holdout-17": 1.0,
+            "holdout-18": 0.0
+          },
+          "failures": [
+            {
+              "task": "holdout-14",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 1,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-13",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "reversed_selection",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-12",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-14",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-10",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "shared_state",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-03",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-15",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "missing_workspace_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-02",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "drops_zero",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-01",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overwrites_total",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-16",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-04",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_boundary",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-09",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "exposes_contact",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-11",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "incorrect_empty_case",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-05",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "aliases_nested_data",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-07",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "overbroad_filter",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-06",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-08",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            },
+            {
+              "task": "holdout-18",
+              "trial": 2,
+              "assertions": [
+                {
+                  "index": 1,
+                  "type": "json_equals",
+                  "path": "finding",
+                  "value": "ok",
+                  "allow_markdown_fence": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "pair": "data-flow + privacy-review",
+          "interaction": 0.08333333333333333,
+          "ci95": [
+            0.0,
+            0.2222222222222222
+          ],
+          "vs_best_single": 0.0,
+          "vs_baseline": -0.027777777777777776
+        }
+      ]
+    }
+  }
+}

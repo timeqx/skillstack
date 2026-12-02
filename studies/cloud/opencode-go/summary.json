@@ -1,0 +1,74 @@
+{
+  "run": {
+    "version": "0.2.1",
+    "mode": "instruction",
+    "suite": "cloud-adapter-smoke",
+    "suite_sha256": "b5d0a8fbe2b2b701c41db1d99195be71b55fef5b42bbc6e9b14e314178daae2c",
+    "skills": {},
+    "settings": {
+      "models": [
+        {
+          "provider": "opencode-go",
+          "model": "deepseek-v4.1-flash",
+          "input_per_million": 0.15,
+          "output_per_million": 0.6,
+          "local_port": null,
+          "temperature": null,
+          "reasoning_effort": null
+        }
+      ],
+      "repeat": 1,
+      "seed": 42,
+      "max_input_tokens": 512,
+      "max_output_tokens": 128,
+      "retain_responses": true,
+      "system_prompt": "Complete the user's task. Return your final answer.",
+      "timeout_seconds": 90
+    },
+    "configurations": [
+      "(baseline)"
+    ],
+    "planned_calls": 1,
+    "fingerprint": "f55b093f9eab8619c38f0ff0c865a3992a5315ea721e35b30aec8252c1104140",
+    "created_utc": "2026-12-02T09:43:10.992775+00:00"
+  },
+  "accounting": {
+    "attempts": 1,
+    "unconfirmed_attempts": 0,
+    "unconfirmed_reserved_usd": 0
+  },
+  "models": {
+    "opencode-go/deepseek-v4.1-flash": {
+      "configurations": {
+        "(baseline)": {
+          "passes": 1,
+          "observations": 1,
+          "rate": 1.0,
+          "rate_ci95": [
+            1.0,
+            1.0
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 49,
+          "output_tokens": 15,
+          "estimated_usd": 1.635e-05,
+          "passes_per_dollar": 61162.07951070336,
+          "median_s": 1.5611537000004319,
+          "p95_s": 1.5611537000004319,
+          "assertion_rate": 1.0,
+          "regressions": [],
+          "task_rates": {
+            "short-reply": 1.0
+          },
+          "failures": []
+        }
+      },
+      "pairs": []
+    }
+  }
+}

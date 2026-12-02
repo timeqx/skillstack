@@ -1,0 +1,17 @@
+concurrency: 2
+max_calls: 1
+max_cost: 0.01
+max_input_tokens: 512
+max_output_tokens: 128
+models:
+- input_per_million: 0.15
+  model: deepseek-v4.1-flash
+  output_per_million: 0.6
+  provider: opencode-go
+native_max_requests: 4
+repeat: 1
+retain_responses: true
+retries: 0
+seed: 42
+system_prompt: Complete the user's task. Return your final answer.
+timeout_seconds: 90

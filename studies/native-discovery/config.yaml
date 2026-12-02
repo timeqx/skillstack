@@ -1,0 +1,16 @@
+models:
+  - provider: local
+    model: qwen3-4b-instruct-2507-q4
+repeat: 1
+seed: 42
+concurrency: 1
+max_input_tokens: 65536
+max_output_tokens: 96
+native_max_requests: 3
+native_context_tokens: 8192
+native_reasoning: "off"
+timeout_seconds: 600
+max_calls: 2
+max_cost: 0.0
+retries: 0
+retain_responses: true

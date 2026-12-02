@@ -1,0 +1,17 @@
+concurrency: 1
+max_calls: 1
+max_cost: 0.0
+max_input_tokens: 65536
+max_output_tokens: 96
+models:
+- model: qwen2.5-coder-1.5b-q4
+  provider: local
+native_context_tokens: 8192
+native_max_requests: 2
+native_reasoning: auto
+repeat: 1
+retain_responses: true
+retries: 0
+seed: 42
+system_prompt: Complete the user's task. Return your final answer.
+timeout_seconds: 300.0

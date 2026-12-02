@@ -1,0 +1,33 @@
+{
+  "version": "0.2.1",
+  "mode": "instruction",
+  "suite": "cloud-adapter-smoke",
+  "suite_sha256": "b5d0a8fbe2b2b701c41db1d99195be71b55fef5b42bbc6e9b14e314178daae2c",
+  "skills": {},
+  "settings": {
+    "models": [
+      {
+        "provider": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+        "input_per_million": 0.15,
+        "output_per_million": 0.6,
+        "local_port": null,
+        "temperature": null,
+        "reasoning_effort": null
+      }
+    ],
+    "repeat": 1,
+    "seed": 42,
+    "max_input_tokens": 512,
+    "max_output_tokens": 128,
+    "retain_responses": true,
+    "system_prompt": "Complete the user's task. Return your final answer.",
+    "timeout_seconds": 90
+  },
+  "configurations": [
+    "(baseline)"
+  ],
+  "planned_calls": 1,
+  "fingerprint": "f55b093f9eab8619c38f0ff0c865a3992a5315ea721e35b30aec8252c1104140",
+  "created_utc": "2026-12-02T09:43:10.992775+00:00"
+}

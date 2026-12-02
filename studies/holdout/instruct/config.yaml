@@ -1,0 +1,16 @@
+concurrency: 1
+max_calls: 144
+max_cost: 0.0
+max_input_tokens: 3072
+max_output_tokens: 72
+models:
+- local_port: 18876
+  model: qwen3-4b-instruct-2507-q4
+  provider: local
+native_max_requests: 4
+repeat: 2
+retain_responses: true
+retries: 0
+seed: 42
+system_prompt: Complete the user's task. Return your final answer.
+timeout_seconds: 90

@@ -1,0 +1,42 @@
+{
+  "version": "0.2.1",
+  "mode": "native",
+  "suite": "native-arithmetic-smoke",
+  "suite_sha256": "f6c3b33888c4408d66aef5f243eb96de4ca27b8f2b69ac4a3bf566afa54f00b9",
+  "skills": {},
+  "settings": {
+    "models": [
+      {
+        "provider": "local",
+        "model": "qwen2.5-coder-1.5b-q4",
+        "input_per_million": null,
+        "output_per_million": null,
+        "local_port": null,
+        "temperature": null,
+        "reasoning_effort": null
+      }
+    ],
+    "repeat": 1,
+    "seed": 42,
+    "max_input_tokens": 65536,
+    "max_output_tokens": 96,
+    "retain_responses": true,
+    "system_prompt": "Complete the user's task. Return your final answer.",
+    "timeout_seconds": 300.0,
+    "native_max_requests": 2,
+    "native_context_tokens": 8192,
+    "native_reasoning": "auto"
+  },
+  "configurations": [
+    "(baseline)"
+  ],
+  "planned_calls": 1,
+  "native": {
+    "agent": "claude-code",
+    "weights_sha256": "f530705d447660a4336c329981af164b471b60b974b1d808d57e8ec9fe23b239",
+    "image_id": "8090806b1ec4cbebc2cd9f39dd23b31557d11212c154973780668391b455f10e",
+    "resource_hashes": {}
+  },
+  "fingerprint": "c4214f403607b09ad3f9a40b1f5e4cd3dcd98a4cee642d5d9a4165052537cdc3",
+  "created_utc": "2026-12-02T10:04:08.030553+00:00"
+}

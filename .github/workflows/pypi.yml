@@ -34,3 +34,27 @@ jobs:
             echo "${digest#sha256:}  dist/$file" | sha256sum --check -
           done
       - uses: pypa/gh-action-pypi-publish@release/v1
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check PyPI digests and run the installed CLI
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          version="${TAG#v}"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[] | [.name,.digest] | @tsv' | sort > github-digests
+          curl --fail --silent --show-error --retry 8 --retry-delay 5 --retry-all-errors "https://pypi.org/pypi/skillstacklab/$version/json" -o pypi.json
+          jq -r '.urls[] | [.filename,("sha256:" + .digests.sha256)] | @tsv' pypi.json | sort > pypi-digests
+          diff -u github-digests pypi-digests
+          python -m venv check-install
+          check-install/bin/python -m pip install --index-url https://pypi.org/simple "skillstacklab==$version"
+          check-install/bin/skillstack demo

@@ -1,0 +1,2 @@
+{"event": "attempt", "attempt": 1, "job": ["opencode-go/deepseek-v4.1-flash", "(baseline)", "short-reply", 1], "reserved_usd": 0.0001536}
+{"event": "result", "attempt": 1, "job": ["opencode-go/deepseek-v4.1-flash", "(baseline)", "short-reply", 1], "checks": [true], "failed_assertions": [], "passed": true, "input_tokens": 49, "output_tokens": 15, "estimated_usd": 1.635e-05, "latency_s": 1.5611537000004319, "response": "READY"}

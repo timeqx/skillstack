@@ -1,0 +1,13 @@
+models:
+  - provider: local
+    model: qwen3-4b-instruct-2507-q4
+    local_port: 18876
+repeat: 2
+seed: 42
+concurrency: 1
+max_input_tokens: 3072
+max_output_tokens: 72
+max_cost: 0.0
+max_calls: 144
+retries: 0
+retain_responses: true

@@ -1,0 +1,9 @@
+version: 1
+name: cloud-adapter-smoke
+tasks:
+  - id: short-reply
+    name: Complete a single synthetic request
+    prompt: "Return just the uppercase word READY."
+    assertions:
+      - type: equals
+        value: READY
