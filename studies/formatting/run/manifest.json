@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "mode": "instruction",
+  "suite": "skill-interference",
+  "suite_sha256": "e0c45fe64bba982884e876ae93f7e501db31b3f7f757f6498a5a1920e58abafc",
+  "skills": {
+    "json-envelope": "0410f91850a67b57bc87869df0f4067831c25d50a3d61788daeb5d1a01d708b7",
+    "uppercase-reply": "724b02a419d74a67bcc3e8a27bcdddbf133b24bd091c91bbef22787d4a35736a"
+  },
+  "settings": {
+    "models": [
+      {
+        "provider": "local",
+        "model": "smollm2-135m-q4_k_m",
+        "input_per_million": null,
+        "output_per_million": null,
+        "local_port": 18874
+      }
+    ],
+    "repeat": 2,
+    "seed": 42,
+    "max_input_tokens": 1536,
+    "max_output_tokens": 64,
+    "retain_responses": true
+  },
+  "configurations": [
+    "(baseline)",
+    "json-envelope",
+    "json-envelope + uppercase-reply",
+    "uppercase-reply"
+  ],
+  "planned_calls": 80,
+  "fingerprint": "5110e1bff5e65a12b7c19d63bca3148898d7f50c61c36246f4b2c31ebc28eb3d",
+  "created_utc": "2026-12-02T07:39:59.094080+00:00"
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>skill-interference · SkillStack</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}
+body{max-width:68rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.35em 0}
+small,caption{opacity:.78}article,details{margin:2rem 0}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;border-bottom:1px solid #8886;text-align:left}
+caption{text-align:left;padding:.5rem 0}summary{cursor:pointer}code{overflow-wrap:anywhere}
+</style>
+<main>
+<header><small>SkillStack / instruction benchmark</small><h1>skill-interference</h1>
+<p>80 observations · 2 trial(s) · 2026-12-02T07:39:59.094080+00:00</p></header>
+
+<article><h2>local/smollm2-135m-q4_k_m</h2>
+
+<div class="scroll"><table><caption>Success by configuration. Intervals resample tasks with all paired trials.</caption>
+<thead><tr><th>Configuration</th><th>Passed</th><th>Success (95% CI)</th><th>Baseline lift</th><th>Input / output tokens</th><th>Estimated USD</th><th>Median / p95 seconds</th></tr></thead>
+<tbody><tr><th>(baseline)</th><td>2/20</td><td>10% (0–30%)</td><td>+0.0 pp</td><td>944 / 654</td><td>0.000000</td><td>0.12 / 0.26</td></tr><tr><th>json-envelope</th><td>0/20</td><td>0% (0–0%)</td><td>-10.0 pp</td><td>1664 / 364</td><td>0.000000</td><td>0.09 / 0.29</td></tr><tr><th>json-envelope + uppercase-reply</th><td>0/20</td><td>0% (0–0%)</td><td>-10.0 pp</td><td>2144 / 328</td><td>0.000000</td><td>0.10 / 0.17</td></tr><tr><th>uppercase-reply</th><td>2/20</td><td>10% (0–30%)</td><td>+0.0 pp</td><td>1424 / 636</td><td>0.000000</td><td>0.13 / 0.28</td></tr></tbody></table></div>
+<section><h3>json-envelope + uppercase-reply</h3><p>Interaction <strong>+0.0 pp</strong> (95% CI +0.0 pp to +0.0 pp).
+Combined vs. best single <strong>-10.0 pp</strong>. Combined vs. baseline <strong>-10.0 pp</strong>.</p></section>
+<details><summary>Task regressions against baseline</summary><h3>(baseline)</h3><p>None observed.</p><h3>json-envelope</h3><p>pair-009 (trial 1), pair-009 (trial 2)</p><h3>json-envelope + uppercase-reply</h3><p>pair-009 (trial 1), pair-009 (trial 2)</p><h3>uppercase-reply</h3><p>None observed.</p></details></article>
+<footer><p>Instruction mode injects SKILL.md bodies. Skill discovery, resource loading and script execution are outside its scope.</p><p>Interaction = paired rate − first skill rate − second skill rate + baseline rate. A negative value measures a shortfall against additive gains. The baseline and best-single comparisons measure observed performance loss.</p>
+<p>Estimated costs use configured token prices. 0 unconfirmed request(s) reserved USD 0.000000.</p>
+<small>Experiment fingerprint <code>5110e1bff5e65a12b7c19d63bca3148898d7f50c61c36246f4b2c31ebc28eb3d</code></small></footer></main></html>

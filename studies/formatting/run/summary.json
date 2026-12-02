@@ -1,0 +1,218 @@
+{
+  "run": {
+    "version": "0.1.0",
+    "mode": "instruction",
+    "suite": "skill-interference",
+    "suite_sha256": "e0c45fe64bba982884e876ae93f7e501db31b3f7f757f6498a5a1920e58abafc",
+    "skills": {
+      "json-envelope": "0410f91850a67b57bc87869df0f4067831c25d50a3d61788daeb5d1a01d708b7",
+      "uppercase-reply": "724b02a419d74a67bcc3e8a27bcdddbf133b24bd091c91bbef22787d4a35736a"
+    },
+    "settings": {
+      "models": [
+        {
+          "provider": "local",
+          "model": "smollm2-135m-q4_k_m",
+          "input_per_million": null,
+          "output_per_million": null,
+          "local_port": 18874
+        }
+      ],
+      "repeat": 2,
+      "seed": 42,
+      "max_input_tokens": 1536,
+      "max_output_tokens": 64,
+      "retain_responses": true
+    },
+    "configurations": [
+      "(baseline)",
+      "json-envelope",
+      "json-envelope + uppercase-reply",
+      "uppercase-reply"
+    ],
+    "planned_calls": 80,
+    "fingerprint": "5110e1bff5e65a12b7c19d63bca3148898d7f50c61c36246f4b2c31ebc28eb3d",
+    "created_utc": "2026-12-02T07:39:59.094080+00:00"
+  },
+  "accounting": {
+    "attempts": 80,
+    "unconfirmed_attempts": 0,
+    "unconfirmed_reserved_usd": 0
+  },
+  "models": {
+    "local/smollm2-135m-q4_k_m": {
+      "configurations": {
+        "(baseline)": {
+          "passes": 2,
+          "observations": 20,
+          "rate": 0.1,
+          "rate_ci95": [
+            0.0,
+            0.3
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 944,
+          "output_tokens": 654,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.12436610000440851,
+          "p95_s": 0.2597752000001492,
+          "assertion_rate": 0.1875,
+          "regressions": [],
+          "task_rates": {
+            "pair-001": 0.0,
+            "pair-002": 0.0,
+            "pair-003": 0.0,
+            "pair-004": 0.0,
+            "pair-005": 0.0,
+            "pair-006": 0.0,
+            "pair-007": 0.0,
+            "pair-008": 0.0,
+            "pair-009": 1.0,
+            "pair-010": 0.0
+          }
+        },
+        "json-envelope": {
+          "passes": 0,
+          "observations": 20,
+          "rate": 0.0,
+          "rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "lift": -0.1,
+          "lift_ci95": [
+            -0.3,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 1664,
+          "output_tokens": 364,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.09352935000060825,
+          "p95_s": 0.2896132000023499,
+          "assertion_rate": 0.3125,
+          "regressions": [
+            [
+              "pair-009",
+              1
+            ],
+            [
+              "pair-009",
+              2
+            ]
+          ],
+          "task_rates": {
+            "pair-001": 0.0,
+            "pair-002": 0.0,
+            "pair-003": 0.0,
+            "pair-004": 0.0,
+            "pair-005": 0.0,
+            "pair-006": 0.0,
+            "pair-007": 0.0,
+            "pair-008": 0.0,
+            "pair-009": 0.0,
+            "pair-010": 0.0
+          }
+        },
+        "json-envelope + uppercase-reply": {
+          "passes": 0,
+          "observations": 20,
+          "rate": 0.0,
+          "rate_ci95": [
+            0.0,
+            0.0
+          ],
+          "lift": -0.1,
+          "lift_ci95": [
+            -0.3,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 2144,
+          "output_tokens": 328,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.10276900000098976,
+          "p95_s": 0.165476199996192,
+          "assertion_rate": 0.375,
+          "regressions": [
+            [
+              "pair-009",
+              1
+            ],
+            [
+              "pair-009",
+              2
+            ]
+          ],
+          "task_rates": {
+            "pair-001": 0.0,
+            "pair-002": 0.0,
+            "pair-003": 0.0,
+            "pair-004": 0.0,
+            "pair-005": 0.0,
+            "pair-006": 0.0,
+            "pair-007": 0.0,
+            "pair-008": 0.0,
+            "pair-009": 0.0,
+            "pair-010": 0.0
+          }
+        },
+        "uppercase-reply": {
+          "passes": 2,
+          "observations": 20,
+          "rate": 0.1,
+          "rate_ci95": [
+            0.0,
+            0.3
+          ],
+          "lift": 0.0,
+          "lift_ci95": [
+            0.0,
+            0.0
+          ],
+          "trial_rate_sd": 0.0,
+          "input_tokens": 1424,
+          "output_tokens": 636,
+          "estimated_usd": 0.0,
+          "passes_per_dollar": null,
+          "median_s": 0.13061054999707267,
+          "p95_s": 0.2840977000014391,
+          "assertion_rate": 0.125,
+          "regressions": [],
+          "task_rates": {
+            "pair-001": 0.0,
+            "pair-002": 0.0,
+            "pair-003": 0.0,
+            "pair-004": 0.0,
+            "pair-005": 0.0,
+            "pair-006": 0.0,
+            "pair-007": 0.0,
+            "pair-008": 0.0,
+            "pair-009": 1.0,
+            "pair-010": 0.0
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair": "json-envelope + uppercase-reply",
+          "interaction": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "vs_best_single": -0.1,
+          "vs_baseline": -0.1
+        }
+      ]
+    }
+  }
+}

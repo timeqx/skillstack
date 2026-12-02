@@ -1,0 +1,119 @@
+version: 1
+name: data-extraction
+tasks:
+  - id: extract-001
+    name: "Delivery window"
+    prompt: |-
+      A parcel for Lina has tracking code MX42. Extract recipient and tracking. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "recipient"
+        value: "Lina"
+      - type: json_equals
+        path: "tracking"
+        value: "MX42"
+
+  - id: extract-002
+    name: "Room reservation"
+    prompt: |-
+      Reserve room Maple for 7 attendees. Extract room and headcount as a number. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "room"
+        value: "Maple"
+      - type: json_equals
+        path: "headcount"
+        value: 7
+
+  - id: extract-003
+    name: "Inventory receipt"
+    prompt: |-
+      We received 13 blue mugs under SKU MG-02. Extract sku and quantity. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "sku"
+        value: "MG-02"
+      - type: json_equals
+        path: "quantity"
+        value: 13
+
+  - id: extract-004
+    name: "Thermostat"
+    prompt: |-
+      At 09:15 the greenhouse read 18.5 Celsius. Extract time (HH:MM) and celsius as a number. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "time"
+        value: "09:15"
+      - type: json_equals
+        path: "celsius"
+        value: 18.5
+
+  - id: extract-005
+    name: "Cancellation"
+    prompt: |-
+      Event 426 is cancelled. Extract numeric id and boolean cancelled. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "id"
+        value: 426
+      - type: json_equals
+        path: "cancelled"
+        value: true
+
+  - id: extract-006
+    name: "Station list"
+    prompt: |-
+      The express stops at Fern, Vale, and Pier, in that order. Extract stops as an ordered array. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "stops"
+        value: ["Fern","Vale","Pier"]
+
+  - id: extract-007
+    name: "Missing extension"
+    prompt: |-
+      Contact Mira. No phone extension was supplied. Extract name and extension, using null for missing data. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "name"
+        value: "Mira"
+      - type: json_equals
+        path: "extension"
+        value: null
+
+  - id: extract-008
+    name: "Invoice amount"
+    prompt: |-
+      Invoice W-7: USD 23.50 before fees. Extract currency and amount as a number. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "currency"
+        value: "USD"
+      - type: json_equals
+        path: "amount"
+        value: 23.5
+
+  - id: extract-009
+    name: "Task owner"
+    prompt: |-
+      Queue note: Tia reassigned ticket R6 to Ken. Extract ticket and current owner. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "ticket"
+        value: "R6"
+      - type: json_equals
+        path: "owner"
+        value: "Ken"
+
+  - id: extract-010
+    name: "Route endpoints"
+    prompt: |-
+      Travel from West Gate via Oak to East Gate. Extract origin and destination. Return only a JSON object using the named fields.
+    assertions:
+      - type: json_equals
+        path: "origin"
+        value: "West Gate"
+      - type: json_equals
+        path: "destination"
+        value: "East Gate"

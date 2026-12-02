@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ s.run.suite }} · SkillStack</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}
+body{max-width:68rem;margin:auto;padding:clamp(1rem,5vw,4rem)}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.35em 0}
+small,caption{opacity:.78}article,details{margin:2rem 0}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.55rem .7rem;border-bottom:1px solid #8886;text-align:left}
+caption{text-align:left;padding:.5rem 0}summary{cursor:pointer}code{overflow-wrap:anywhere}
+</style>
+<main>
+<header><small>SkillStack / instruction benchmark</small><h1>{{ s.run.suite }}</h1>
+<p>{{ s.run.planned_calls }} observations · {{ s.run.settings.repeat }} trial(s) · {{ s.run.created_utc }}</p></header>
+{% for model,data in s.models.items() %}
+<article><h2>{{ model }}</h2>
+{% if model.startswith("mock/") %}<p>Synthetic offline demo. Token counts use UTF-8 bytes and scores describe the fixture responder.</p>{% endif %}
+<div class="scroll"><table><caption>Success by configuration. Intervals resample tasks with all paired trials.</caption>
+<thead><tr><th>Configuration</th><th>Passed</th><th>Success (95% CI)</th><th>Baseline lift</th><th>Input / output tokens</th><th>Estimated USD</th><th>Median / p95 seconds</th></tr></thead>
+<tbody>{% for name,v in data.configurations.items() %}<tr><th>{{ name }}</th><td>{{ v.passes }}/{{ v.observations }}</td><td>{{ "%.0f%%"|format(v.rate*100) }} ({{ "%.0f–%.0f%%"|format(v.rate_ci95[0]*100,v.rate_ci95[1]*100) }})</td><td>{{ v.lift|pp }}</td><td>{{ v.input_tokens }} / {{ v.output_tokens }}</td><td>{{ "%.6f"|format(v.estimated_usd) }}</td><td>{{ "%.2f / %.2f"|format(v.median_s,v.p95_s) }}</td></tr>{% endfor %}</tbody></table></div>
+{% for p in data.pairs %}<section><h3>{{ p.pair }}</h3><p>Interaction <strong>{{ p.interaction|pp }}</strong> (95% CI {{ p.ci95[0]|pp }} to {{ p.ci95[1]|pp }}).
+Combined vs. best single <strong>{{ p.vs_best_single|pp }}</strong>. Combined vs. baseline <strong>{{ p.vs_baseline|pp }}</strong>.</p></section>{% endfor %}
+<details><summary>Task regressions against baseline</summary>{% for name,v in data.configurations.items() %}<h3>{{ name }}</h3><p>{% for task,trial in v.regressions %}{{ task }} (trial {{ trial }}){% if not loop.last %}, {% endif %}{% else %}None observed.{% endfor %}</p>{% endfor %}</details></article>{% endfor %}
+<footer><p>{{ scope }}</p><p>Interaction = paired rate − first skill rate − second skill rate + baseline rate. A negative value measures a shortfall against additive gains. The baseline and best-single comparisons measure observed performance loss.</p>
+<p>Estimated costs use configured token prices. {{ s.accounting.unconfirmed_attempts }} unconfirmed request(s) reserved USD {{ "%.6f"|format(s.accounting.unconfirmed_reserved_usd) }}.</p>
+<small>Experiment fingerprint <code>{{ s.run.fingerprint }}</code></small></footer></main></html>

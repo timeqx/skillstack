@@ -1,0 +1,109 @@
+import asyncio
+import json
+import os
+import re
+from dataclasses import dataclass
+
+import httpx
+
+SYSTEM = "Complete the user's task. Return your final answer."
+KEYS = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
+
+
+@dataclass(frozen=True)
+class Reply:
+    text: str
+    inputs: int
+    outputs: int
+
+
+class ProviderError(ValueError):
+    def __init__(self, message, retryable=False, retry_after=0):
+        super().__init__(message)
+        self.retryable = retryable
+        self.retry_after = retry_after
+
+
+def messages(skills, prompt):
+    system = "\n\n".join([SYSTEM, *(s.instructions for s in skills)])
+    return [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+
+
+def input_bound(chat):
+    # UTF-8 bytes overestimate ordinary text tokens; reserve extra framing per message.
+    return sum(len(m["content"].encode()) + 32 for m in chat) + 32
+
+
+def mock_reply(chat, limit):
+    system, task = (m["content"] for m in chat)
+    found = re.search(r"\[([^\[\]]+)\]", task)
+    answer = found[1] if found else "No simulated answer."
+    if "Wrap the answer" in system or "JSON object" in task:
+        answer = json.dumps({"answer": answer})
+    if "Uppercase the entire response" in system or "in uppercase" in task:
+        answer = answer.upper()
+    # Synthetic usage uses UTF-8 bytes, so limiting the output is deterministic.
+    answer = answer.encode()[:limit].decode(errors="ignore")
+    return Reply(answer, sum(len(m["content"].encode()) for m in chat), len(answer.encode()))
+
+
+async def infer(client, model, chat, limit):
+    if model.provider == "mock":
+        await asyncio.sleep(0)
+        return mock_reply(chat, limit)
+    key = os.environ.get(KEYS.get(model.provider, ""))
+    if model.provider in KEYS and not key:
+        raise ProviderError(f"Set {KEYS[model.provider]} for {model.label}")
+    if model.provider == "anthropic":
+        url = "https://api.anthropic.com/v1/messages"
+        headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
+        body = {
+            "model": model.model,
+            "system": chat[0]["content"],
+            "messages": chat[1:],
+            "max_tokens": limit,
+        }
+    else:
+        local = model.provider == "local"
+        url = (
+            f"http://127.0.0.1:{model.local_port or 8080}/v1"
+            if local
+            else "https://api.openai.com/v1"
+        ) + "/chat/completions"
+        headers = {} if local else {"Authorization": f"Bearer {key}"}
+        body = {"model": model.model, "messages": chat}
+        if local:
+            body.update(max_tokens=limit, temperature=0)
+        else:
+            body["max_completion_tokens"] = limit
+    try:
+        response = await client.post(url, headers=headers, json=body)
+    except httpx.TransportError as exc:
+        raise ProviderError(f"{model.label}: {type(exc).__name__}", True) from exc
+    if not response.is_success:
+        status = response.status_code
+        wait = response.headers.get("retry-after", "")
+        raise ProviderError(
+            f"{model.label}: HTTP {status}",
+            status == 429 or status >= 500,
+            int(wait) if wait.isdigit() else 0,
+        )
+    try:
+        data = response.json()
+        usage = data["usage"]
+        if model.provider == "anthropic":
+            answer = "".join(b["text"] for b in data["content"] if b["type"] == "text")
+            inputs, outputs = usage["input_tokens"], usage["output_tokens"]
+            inputs += usage.get("cache_read_input_tokens", 0) + usage.get(
+                "cache_creation_input_tokens", 0
+            )
+        else:
+            answer = data["choices"][0]["message"]["content"]
+            inputs, outputs = usage["prompt_tokens"], usage["completion_tokens"]
+        if not isinstance(answer, str) or any(
+            type(n) is not int or n < 0 for n in (inputs, outputs)
+        ):
+            raise ValueError("invalid completion or usage")
+    except (ValueError, IndexError, KeyError, TypeError) as exc:
+        raise ProviderError(f"{model.label}: malformed completion or usage") from exc
+    return Reply(answer, inputs, outputs)

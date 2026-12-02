@@ -1,0 +1,82 @@
+version: 1
+name: irrelevant-tasks
+tasks:
+  - id: control-001
+    name: "Count wheels"
+    prompt: |-
+      Three bicycles have how many wheels in total? Answer with digits only.
+    assertions:
+      - type: equals
+        value: "6"
+
+  - id: control-002
+    name: "Opposite direction"
+    prompt: |-
+      Give the opposite of east. Output just the lowercase word.
+    assertions:
+      - type: equals
+        value: "west"
+
+  - id: control-003
+    name: "Next weekday"
+    prompt: |-
+      Which weekday follows Monday? Output its English name with standard capitalization.
+    assertions:
+      - type: equals
+        value: "Tuesday"
+
+  - id: control-004
+    name: "First month"
+    prompt: |-
+      Which month starts the Gregorian year? Give only the English month name.
+    assertions:
+      - type: equals
+        value: "January"
+
+  - id: control-005
+    name: "Compare lengths"
+    prompt: |-
+      Which is longer, 1 meter or 30 centimeters? Reply exactly with the longer measurement as written.
+    assertions:
+      - type: equals
+        value: "1 meter"
+
+  - id: control-006
+    name: "Time interval"
+    prompt: |-
+      How many minutes pass from 08:00 to 08:45? Output just the digits.
+    assertions:
+      - type: equals
+        value: "45"
+
+  - id: control-007
+    name: "Count letters"
+    prompt: |-
+      How many letters are in sunset? Output only the number.
+    assertions:
+      - type: equals
+        value: "6"
+
+  - id: control-008
+    name: "Simple sequence"
+    prompt: |-
+      Continue 3, 6, 9 with the next multiple of three. Output digits only.
+    assertions:
+      - type: equals
+        value: "12"
+
+  - id: control-009
+    name: "Choose a shape"
+    prompt: |-
+      Which has three sides, a circle or a triangle? Output the lowercase shape name only.
+    assertions:
+      - type: equals
+        value: "triangle"
+
+  - id: control-010
+    name: "Change units"
+    prompt: |-
+      How many centimeters equal two meters? Output only the digits.
+    assertions:
+      - type: equals
+        value: "200"

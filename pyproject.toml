@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "skillstacklab"
+version = "0.1.0"
+description = "Measure how agent skills perform alone and in combination."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "filelock>=3.16,<4",
+  "httpx>=0.27,<1",
+  "jinja2>=3.1,<4",
+  "pydantic>=2.8,<3",
+  "pyyaml>=6,<7",
+  "rich>=13,<16",
+  "typer>=0.15,<1",
+]
+
+[project.scripts]
+skillstacklab = "skillstacklab.cli:app"
+skillstack = "skillstacklab.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11", "build>=1.2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillstacklab"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/studies", "/uv.lock", "/.gitattributes", "/.github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,339 @@
+version: 1
+name: code-review
+tasks:
+  - id: review-001
+    name: "Empty average"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def mean(xs):
+          return sum(xs) / len(xs)
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "division_by_zero"
+      - type: json_equals
+        path: "bugs"
+        value: ["division_by_zero"]
+
+  - id: review-002
+    name: "Remember one request"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def record(value, log=[]):
+          log.append(value)
+          return log
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "mutable_default_argument"
+      - type: json_equals
+        path: "bugs"
+        value: ["mutable_default_argument"]
+
+  - id: review-003
+    name: "Take the final element"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def last(xs):
+          return xs[len(xs)]
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "index_out_of_range"
+      - type: json_equals
+        path: "bugs"
+        value: ["index_out_of_range"]
+
+  - id: review-004
+    name: "Normalize a title"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def clean(title):
+          title.strip()
+          return title
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "ignored_return_value"
+      - type: json_equals
+        path: "bugs"
+        value: ["ignored_return_value"]
+
+  - id: review-005
+    name: "Count every reading"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def count(xs):
+          n = 0
+          for x in xs:
+              n =+ 1
+          return n
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "counter_reset"
+      - type: json_equals
+        path: "bugs"
+        value: ["counter_reset"]
+
+  - id: review-006
+    name: "Pick a maximum"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def largest(xs):  # non-empty list of numbers
+          best = 0
+          for x in xs:
+              best = max(best, x)
+          return best
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "incorrect_initial_value"
+      - type: json_equals
+        path: "bugs"
+        value: ["incorrect_initial_value"]
+
+  - id: review-007
+    name: "Find a member"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def contains(xs, target):
+          for x in xs:
+              if x == target:
+                  return True
+              return False
+          return False
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "premature_return"
+      - type: json_equals
+        path: "bugs"
+        value: ["premature_return"]
+
+  - id: review-008
+    name: "Copy a grid"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def grid(n):
+          return [[0] * n] * n  # each row must be independently editable
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "aliased_rows"
+      - type: json_equals
+        path: "bugs"
+        value: ["aliased_rows"]
+
+  - id: review-009
+    name: "Store independent settings"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def changed(original):  # must leave original untouched
+          newer = original
+          newer['enabled'] = True
+          return newer
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "mutates_input"
+      - type: json_equals
+        path: "bugs"
+        value: ["mutates_input"]
+
+  - id: review-010
+    name: "Hours into seconds"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def seconds(hours):
+          return hours * 60
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "wrong_unit_conversion"
+      - type: json_equals
+        path: "bugs"
+        value: ["wrong_unit_conversion"]
+
+  - id: review-011
+    name: "Ascending scores"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def ascending(scores):
+          return sorted(scores, reverse=True)
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "reversed_sort_order"
+      - type: json_equals
+        path: "bugs"
+        value: ["reversed_sort_order"]
+
+  - id: review-012
+    name: "Return sorted copy"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def ordered(xs):
+          return xs.sort()
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "returns_none"
+      - type: json_equals
+        path: "bugs"
+        value: ["returns_none"]
+
+  - id: review-013
+    name: "Allow both endpoints"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def within(x, low, high):  # inclusive
+          return low < x < high
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "exclusive_bounds"
+      - type: json_equals
+        path: "bugs"
+        value: ["exclusive_bounds"]
+
+  - id: review-014
+    name: "Keep meaningful zeros"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def fallback(n):  # only None means missing
+          return n or 100
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "drops_zero"
+      - type: json_equals
+        path: "bugs"
+        value: ["drops_zero"]
+
+  - id: review-015
+    name: "Compare labels by value"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def equal(a, b):  # dynamically built strings
+          return a is b
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "identity_comparison"
+      - type: json_equals
+        path: "bugs"
+        value: ["identity_comparison"]
+
+  - id: review-016
+    name: "Finish the sequence"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def through(n):  # integers 1 through n inclusive
+          return list(range(1, n))
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "off_by_one"
+      - type: json_equals
+        path: "bugs"
+        value: ["off_by_one"]
+
+  - id: review-017
+    name: "Accumulate totals"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def total(xs):
+          result = 0
+          for x in xs:
+              result = x
+          return result
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "overwrites_accumulator"
+      - type: json_equals
+        path: "bugs"
+        value: ["overwrites_accumulator"]
+
+  - id: review-018
+    name: "Check membership once"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def seen(key, values):
+          return values.index(key) >= 0  # absent keys should return False
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "missing_value_exception"
+      - type: json_equals
+        path: "bugs"
+        value: ["missing_value_exception"]
+
+  - id: review-019
+    name: "Sort file indices numerically"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def order(ids):  # decimal string IDs
+          return sorted(ids)
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "lexicographic_sort"
+      - type: json_equals
+        path: "bugs"
+        value: ["lexicographic_sort"]
+
+  - id: review-020
+    name: "Apply a discount"
+    prompt: |-
+      Review the Python function. Return only a JSON object with a bugs array of matching labels from this catalog: division_by_zero, mutable_default_argument, index_out_of_range, ignored_return_value, counter_reset, incorrect_initial_value, premature_return, aliased_rows, mutates_input, wrong_unit_conversion, reversed_sort_order, returns_none, exclusive_bounds, drops_zero, identity_comparison, off_by_one, overwrites_accumulator, missing_value_exception, lexicographic_sort, returns_discount_amount.
+
+      def discounted(price, percent_off):
+          return price * percent_off / 100  # expected final price
+    assertions:
+      - type: json_valid
+      - type: json_contains
+        path: "bugs"
+        value: "returns_discount_amount"
+      - type: json_equals
+        path: "bugs"
+        value: ["returns_discount_amount"]

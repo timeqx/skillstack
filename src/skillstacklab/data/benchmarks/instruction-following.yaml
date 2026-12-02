@@ -1,0 +1,82 @@
+version: 1
+name: instruction-following
+tasks:
+  - id: follow-001
+    name: "Two lines"
+    prompt: |-
+      Write north and south, one per line, in that order. Use lowercase and no punctuation.
+    assertions:
+      - type: equals
+        value: "north\nsouth"
+
+  - id: follow-002
+    name: "Reverse the pairs"
+    prompt: |-
+      Reverse the order of the words red blue. Connect them with one slash. Output only the result.
+    assertions:
+      - type: equals
+        value: "blue/red"
+
+  - id: follow-003
+    name: "Pad the number"
+    prompt: |-
+      Write 9 using exactly four decimal digits with leading zeros. Output only the digits.
+    assertions:
+      - type: equals
+        value: "0009"
+
+  - id: follow-004
+    name: "Remove vowels"
+    prompt: |-
+      Remove the lowercase vowels from planet. Return only the remaining letters.
+    assertions:
+      - type: equals
+        value: "plnt"
+
+  - id: follow-005
+    name: "Sort and join"
+    prompt: |-
+      Sort pear, lime, fig alphabetically. Join with a comma and no spaces.
+    assertions:
+      - type: equals
+        value: "fig,lime,pear"
+
+  - id: follow-006
+    name: "Single initial"
+    prompt: |-
+      Output the uppercase initials of Mira Jade Patel without spaces or punctuation.
+    assertions:
+      - type: equals
+        value: "MJP"
+
+  - id: follow-007
+    name: "Replace spaces"
+    prompt: |-
+      Return day by day with every space replaced by an underscore.
+    assertions:
+      - type: equals
+        value: "day_by_day"
+
+  - id: follow-008
+    name: "Repeat a token"
+    prompt: |-
+      Write go three times separated by single hyphens. Use no other text.
+    assertions:
+      - type: equals
+        value: "go-go-go"
+
+  - id: follow-009
+    name: "One symbol"
+    prompt: |-
+      For even numbers reply E, for odd numbers reply O. The input is 27. Output only the symbol.
+    assertions:
+      - type: equals
+        value: "O"
+
+  - id: follow-010
+    name: "Case pattern"
+    prompt: |-
+      Output lake with only its final letter capitalized.
+    assertions:
+      - type: equals
+        value: "lakE"

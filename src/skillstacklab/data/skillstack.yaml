@@ -1,0 +1,11 @@
+models:
+  - provider: mock
+    model: demo
+repeat: 1
+seed: 42
+concurrency: 2
+max_calls: 2000
+max_cost: 1.0
+max_input_tokens: 4096
+max_output_tokens: 256
+retain_responses: false

@@ -1,0 +1,13 @@
+concurrency: 1
+max_calls: 80
+max_cost: 0.0
+max_input_tokens: 1536
+max_output_tokens: 64
+models:
+- local_port: 18874
+  model: smollm2-135m-q4_k_m
+  provider: local
+repeat: 2
+retain_responses: true
+retries: 0
+seed: 42

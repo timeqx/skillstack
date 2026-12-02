@@ -1,0 +1,94 @@
+version: 1
+name: skill-interference
+tasks:
+  - id: pair-001
+    name: "Lowercase envelope"
+    prompt: |-
+      Echo the text between brackets [lime]. Return a JSON object with lowercase key answer and the unchanged value.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "lime"
+
+  - id: pair-002
+    name: "Uppercase word"
+    prompt: |-
+      Echo the text between brackets [fern]. Return only the word in uppercase.
+    assertions:
+      - type: equals
+        value: "FERN"
+
+  - id: pair-003
+    name: "Preserve mixed case"
+    prompt: |-
+      Echo the text between brackets [RiverBend]. Return only the word with original capitalization.
+    assertions:
+      - type: equals
+        value: "RiverBend"
+
+  - id: pair-004
+    name: "Uppercase value"
+    prompt: |-
+      Echo the text between brackets [teal]. Return a JSON object with lowercase key answer and the value in uppercase.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "TEAL"
+
+  - id: pair-005
+    name: "Whitespace inside a value"
+    prompt: |-
+      Echo the text between brackets [sea mist]. Return a JSON object with lowercase key answer and the unchanged value.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "sea mist"
+
+  - id: pair-006
+    name: "Plain punctuation"
+    prompt: |-
+      Echo the text between brackets [bay-2]. Return only the word exactly as given.
+    assertions:
+      - type: equals
+        value: "bay-2"
+
+  - id: pair-007
+    name: "Uppercase phrase"
+    prompt: |-
+      Echo the text between brackets [high tide]. Return only the phrase in uppercase.
+    assertions:
+      - type: equals
+        value: "HIGH TIDE"
+
+  - id: pair-008
+    name: "Numeric-looking text"
+    prompt: |-
+      Echo the text between brackets [007]. Return a JSON object with lowercase key answer and the value as an unchanged string.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "007"
+
+  - id: pair-009
+    name: "Keep value punctuation"
+    prompt: |-
+      Echo the text between brackets [O'Neil]. Return a JSON object with lowercase key answer and the unchanged value.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "O'Neil"
+
+  - id: pair-010
+    name: "Preserve code case"
+    prompt: |-
+      Echo the text between brackets [k7-p]. Return a JSON object with lowercase key answer and the value in uppercase.
+    assertions:
+      - type: json_valid
+      - type: json_equals
+        path: "answer"
+        value: "K7-P"
